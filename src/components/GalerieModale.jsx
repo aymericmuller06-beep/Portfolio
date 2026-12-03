@@ -1,8 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export default function GalerieModale({ images = [], titre = 'Galerie' }) {
   const [imageActuelle, setImageActuelle] = useState(null)
   const [indexImage, setIndexImage] = useState(0)
+
+  // Bloque le défilement de la page pendant le diaporama
+  useEffect(() => {
+    if (!imageActuelle) return
+    const overflowInitial = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = overflowInitial
+    }
+  }, [imageActuelle])
 
   if (!images || images.length === 0) {
     return null
@@ -49,7 +60,7 @@ export default function GalerieModale({ images = [], titre = 'Galerie' }) {
       </div>
 
       {/* Modal galerie d'images */}
-      {imageActuelle && (
+      {imageActuelle && createPortal(
         <>
           <div className="modal-backdrop" onClick={fermerImage}></div>
           <div className="modal-box gallery-modal">
@@ -65,7 +76,7 @@ export default function GalerieModale({ images = [], titre = 'Galerie' }) {
               </button>
             </div>
             
-            <div className="gallery-modal-content object-fit-contain">
+            <div className="gallery-modal-content">
               <img 
                 src={imageActuelle.url}
                 alt={imageActuelle.titre}
@@ -90,7 +101,8 @@ export default function GalerieModale({ images = [], titre = 'Galerie' }) {
               </button>
             </div>
           </div>
-        </>
+        </>,
+        document.body
       )}
     </>
   )
