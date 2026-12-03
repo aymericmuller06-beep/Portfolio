@@ -209,3 +209,9 @@
     }
   }
 }
+
+/* Carte mise en avant (spécialité sur l'accueil) */
+.card.carte-specialite {
+  border: 0;
+  border-left: 4px solid var(--accent) !important;
+}
