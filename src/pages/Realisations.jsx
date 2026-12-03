@@ -30,94 +30,87 @@ export default function Realisations() {
       <section className="py-5 px-4">
         <div className="container">
           <div className="row g-4">
-            {realisations.map((realization) => (
-              <div key={realization.id} className="col-12">
-                <div className="card border-0 shadow-sm h-100 transition-smooth card-hover-light">
-                  <div className="card-body p-4">
-                    <div className="row align-items-center mb-3">
-                      <div className="col-lg-8">
-                        <div className="d-flex align-items-center mb-3">
-                          <div className="icon-box-sm" style={{ backgroundColor: referentielCategories[realization.category]?.lightColor || 'rgba(45, 106, 79, 0.1)', marginRight: '1rem' }}>
-                            <i className={`fa-solid ${realization.icon} icon-base`} style={{ color: referentielCategories[realization.category]?.color || 'var(--accent)' }}></i>
-                          </div>
-                          <div>
-                            <div className="d-flex gap-3">
-                              <h5 className="card-title mb-0 fw-bold" style={{ fontSize: '1.25rem' }}>
-                                {realization.title}
-                              </h5>
-                              {realization.entreprise && (
-                                <span className="badge bg-grey text-light fw-normal me-3" style={{color: getContrastColor('#7c7c7c')}}>
-                                  <i className="fa-solid fa-building me-2"></i>
-                                  Réalisation en entreprise
-                                </span>
-                              )}
-                            </div>
-                            <small style={{ color: referentielCategories[realization.category]?.color || 'var(--accent)', fontWeight: '600' }} className="mt-1 d-block">
-                              {realization.category} {realization.secondCategory && realization.secondCategory !== realization.category ? `• ${realization.secondCategory}` : ''} • {realization.date}
-                            </small>
-                          </div>
+            {realisations.map((realization) => {
+              const categorie = referentielCategories[realization.category]
+              const couleur = categorie?.color || '#2d6a4f'
+              return (
+                <div key={realization.id} className="col-md-6 col-lg-4">
+                  <div className="card card-realisation border-0 shadow-sm h-100 card-hover-light">
+                    <div className="card-realisation-image" onClick={() => handleViewMore(realization)}>
+                      {realization.image ? (
+                        <img src={realization.image} alt={realization.title} loading="lazy" />
+                      ) : (
+                        <div className="card-realisation-placeholder" style={{ backgroundColor: couleur }}>
+                          <i className={`fa-solid ${realization.icon}`} style={{ color: getContrastColor(couleur) }}></i>
                         </div>
-                        <p className="card-text" style={{ color: 'var(--text-muted)', lineHeight: '1.6', marginTop: '0.75rem' }}>
-                          {realization.shortDescription}
-                        </p>
-                      </div>
-
-                      <div className="col-lg-4 text-lg-end">
-                        <button 
-                          onClick={() => handleViewMore(realization)}
-                          className="btn btn-primary fw-semibold whitespace-nowrap"
-                          style={{ padding: '0.75rem 1.5rem', fontSize: '1.1rem' }}
-                        >
-                          <i className="fa-solid fa-arrow-right me-2"></i>Voir plus
-                        </button>
-                      </div>
+                      )}
+                      {realization.entreprise && (
+                        <span className="badge card-realisation-entreprise">
+                          <i className="fa-solid fa-building me-2"></i>En entreprise
+                        </span>
+                      )}
                     </div>
 
-                    <div className="row mt-4 pt-3" style={{ borderTop: '1px solid var(--border-color)' }}>
-                      <div className="col-12">
-                        <div className="d-flex flex-wrap gap-2">
-                          {realization.referentiels.map((refId, idx) => {
-                            const referentiel = allReferentiels.find(ref => ref.id === refId)
-                            const category = referentiel ? referentielCategories[referentiel.category] : null
-                            const bgColor = category?.color || '#2d6a4f'
-                            const textColor = getContrastColor(bgColor)
-                            return (
-                              <button 
-                                key={idx} 
-                                onClick={() => navigate('/pages/tableau_synthese')}
-                                className="badge cursor-pointer whitespace-nowrap transition-smooth" 
-                                style={{ 
-                                  backgroundColor: bgColor, 
-                                  color: textColor, 
-                                  borderRadius: '20px', 
-                                  paddingLeft: '0.75rem', 
-                                  paddingRight: '0.75rem', 
-                                  paddingTop: '0.5rem',
-                                  paddingBottom: '0.5rem',
-                                  fontSize: '0.85rem',
-                                  border: 'none'
-                                }} 
-                                title={referentiel?.text}
-                                onMouseEnter={(e) => {
-                                  e.currentTarget.style.filter = 'brightness(0.85)'
-                                  e.currentTarget.style.transform = 'scale(1.02)'
-                                }}
-                                onMouseLeave={(e) => {
-                                  e.currentTarget.style.filter = 'brightness(1)'
-                                  e.currentTarget.style.transform = 'scale(1)'
-                                }}
-                              >
-                                ▸ {referentiel?.text}
-                              </button>
-                            )
-                          })}
-                        </div>
+                    <div className="card-body p-4 d-flex flex-column">
+                      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span className="badge fw-normal" style={{ backgroundColor: couleur, color: getContrastColor(couleur) }}>
+                          {realization.category}
+                        </span>
+                        {realization.secondCategory && realization.secondCategory !== realization.category && (
+                          <span
+                            className="badge fw-normal"
+                            style={{
+                              backgroundColor: referentielCategories[realization.secondCategory]?.color,
+                              color: getContrastColor(referentielCategories[realization.secondCategory]?.color || '#2d6a4f')
+                            }}
+                          >
+                            {realization.secondCategory}
+                          </span>
+                        )}
                       </div>
+
+                      <h5 className="card-title fw-bold mb-1">
+                        <button className="card-realisation-titre" onClick={() => handleViewMore(realization)}>
+                          {realization.title}
+                        </button>
+                      </h5>
+                      <small className="text-muted mb-3">
+                        <i className="fa-regular fa-calendar me-2"></i>{realization.debut}{realization.fin && realization.fin !== realization.debut && <> → {realization.fin}</>}
+                      </small>
+
+                      <p className="card-text text-muted text-desc-sm mb-3">
+                        {realization.shortDescription}
+                      </p>
+
+                      <div className="d-flex flex-wrap gap-2 mb-4">
+                        {realization.referentiels.map((refId) => {
+                          const referentiel = allReferentiels.find(ref => ref.id === refId)
+                          const bgColor = referentielCategories[referentiel?.category]?.color || '#2d6a4f'
+                          return (
+                            <button
+                              key={refId}
+                              onClick={() => navigate('/pages/tableau_synthese')}
+                              className="badge card-realisation-competence"
+                              style={{ backgroundColor: bgColor, color: getContrastColor(bgColor) }}
+                              title={referentiel?.text}
+                            >
+                              ▸ {referentiel?.text}
+                            </button>
+                          )
+                        })}
+                      </div>
+
+                      <button
+                        onClick={() => handleViewMore(realization)}
+                        className="btn btn-primary fw-semibold mt-auto align-self-start"
+                      >
+                        Voir plus<i className="fa-solid fa-arrow-right ms-2"></i>
+                      </button>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
 
           {realisations.length === 0 && (

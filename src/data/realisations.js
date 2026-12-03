@@ -58,6 +58,11 @@ export const allReferentiels = [
   { id: 22, text: 'Développer son projet professionnel', category: 'Organiser son développement professionnel' }
 ]
 
+// Images de présentation des réalisations
+const imageSharepoint = new URL('../Img/wiki-poste.webp', import.meta.url).href
+const imageNVB = new URL('../Img/Screenshot CRM NVB/dashboard.webp', import.meta.url).href
+const imagePortfolio = new URL('../Img/portfolio.webp', import.meta.url).href
+
 export const realisations = [
   {
     id: 2,
@@ -65,8 +70,10 @@ export const realisations = [
     shortDescription: 'Rehabilitation et migration d’un Wiki SharePoint pour une meilleure organisation et accessibilité des informations.',
     category: 'Gérer le patrimoine informatique',
     icon: 'fa-database',
+    image: imageSharepoint,
     referentiels: [1, 2, 6],
-    date: '2026',
+    debut: 'Mars 2026',
+    fin: 'Juillet 2026',
     status: 'Actif',
     annuaire: ['Git', 'GitHub'],
     entreprise : true
@@ -78,8 +85,10 @@ export const realisations = [
     category: 'Travailler en mode projet',
     secondCategory: 'Développer la présence en ligne',
     icon: 'fa-volleyball',
+    image: imageNVB,
     referentiels: [13, 14, 10],
-    date: '2026',
+    debut: '16 juin 2026',
+    fin: '19 juin 2026',
     status: 'Actif',
     annuaire: ['CRM', 'Weezevent', 'Brevo'],
     entreprise : false
@@ -90,8 +99,10 @@ export const realisations = [
     shortDescription: 'Ce présent portfolio qui présente les différents aspects de ma formation et de mes compétences.',
     category: 'Organiser son développement professionnel',
     icon: 'fa-laptop',
+    image: imagePortfolio,
     referentiels: [19, 20, 21],
-    date: '2026-2027',
+    debut: '2026',
+    fin: '2027',
     status: 'Actif',
     annuaire: ['React', 'Vite', 'Bootstrap', 'Git'],
     entreprise : false
