@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { definitions, getDefinitionByAcronym } from '../data/definitions'
 import Modal from '../components/Modal'
+import Definition from '../components/Definition'
 import { useModal } from '../hooks/useModal'
 
 export default function Veilletech() {
@@ -65,7 +66,7 @@ export default function Veilletech() {
                     <i className="fa-solid fa-key text-primary icon-sm"></i>
                     <h5 className="card-title mb-0 ms-3">Les outils et mots-clés de ma recherche</h5>
                   </div>
-                  <p className="text-muted mb-3">Je vais utiliser Excel pour faire un suivi des articles</p>
+                  <p className="text-muted mb-3">Je vais utiliser <Definition terme="Excel" /> pour faire un suivi des articles</p>
                   
                   <a href="https://1drv.ms/x/c/4425321540cb89f5/IQBU3JA4ekesSo4Q0nNqQk2sAaWwrU3GAooqplUiNcTxO60?e=2KkKAL" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary">
                     <i className="fa-solid fa-file-excel me-2"></i>Accéder au suivi Excel

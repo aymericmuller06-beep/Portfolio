@@ -320,6 +320,104 @@ export const definitions = [
     fullName: 'Must have, Should have, Could have, Won\'t have',
     description: 'Méthode de priorisation qui classe les tâches d\'un projet en quatre niveaux : indispensable, importante, souhaitable et exclue.',
     category: 'Gestion de Projet'
+  },
+  {
+    id: 47,
+    acronym: 'WBS',
+    fullName: 'Work Breakdown Structure',
+    description: 'Découpage hiérarchique d\'un projet en lots puis en tâches, pour n\'oublier aucun élément à réaliser.',
+    category: 'Gestion de Projet'
+  },
+  {
+    id: 48,
+    acronym: 'Gantt',
+    fullName: 'Diagramme de Gantt',
+    description: 'Planning qui représente les tâches d\'un projet sous forme de barres sur une ligne de temps, avec leurs durées et leurs jalons.',
+    category: 'Gestion de Projet'
+  },
+  {
+    id: 49,
+    acronym: 'Notion',
+    fullName: 'Notion',
+    description: 'Outil collaboratif en ligne de prise de notes, de documentation et de gestion de tâches (Kanban, Gantt).',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 50,
+    acronym: 'PostgreSQL',
+    fullName: 'PostgreSQL',
+    description: 'Système de gestion de base de données relationnelle open source.',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 51,
+    acronym: 'README',
+    fullName: 'README',
+    description: 'Fichier de documentation placé à la racine d\'un projet, qui explique son fonctionnement, son installation et son utilisation.',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 52,
+    acronym: 'CI/CD',
+    fullName: 'Continuous Integration / Continuous Deployment',
+    description: 'Automatisation des tests et du déploiement à chaque modification du code.',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 53,
+    acronym: 'Nginx',
+    fullName: 'Nginx',
+    description: 'Serveur web et proxy inverse, utilisé pour exposer une application sur Internet.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 54,
+    acronym: 'HTTPS',
+    fullName: 'HyperText Transfer Protocol Secure',
+    description: 'Version chiffrée du protocole HTTP, qui sécurise les échanges entre le navigateur et le serveur.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 55,
+    acronym: 'DPO',
+    fullName: 'Data Protection Officer',
+    description: 'Délégué à la protection des données : personne chargée de veiller au respect du RGPD dans une organisation.',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 56,
+    acronym: 'IN / OUT',
+    fullName: 'Périmètre inclus / exclu',
+    description: 'Outil de cadrage qui liste ce que le projet comprend (IN) et ce qu\'il exclut volontairement (OUT), pour éviter de sortir du sujet.',
+    category: 'Gestion de Projet'
+  },
+  {
+    id: 57,
+    acronym: 'Dashboard',
+    fullName: 'Tableau de bord',
+    description: 'Page qui rassemble les indicateurs clés d\'un outil en un coup d\'œil (chiffres, graphiques).',
+    category: 'Développement Web'
+  },
+  {
+    id: 58,
+    acronym: 'SQL',
+    fullName: 'Structured Query Language',
+    description: 'Langage utilisé pour créer, lire et modifier les données d\'une base de données relationnelle.',
+    category: 'Développement Web'
+  },
+  {
+    id: 59,
+    acronym: 'Excel',
+    fullName: 'Microsoft Excel',
+    description: 'Tableur de Microsoft, utilisé pour organiser des données en tableaux, faire des calculs et suivre des informations.',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 60,
+    acronym: 'IA',
+    fullName: 'Intelligence Artificielle',
+    description: 'Ensemble de techniques permettant à un programme d\'accomplir des tâches qui demandent habituellement l\'intelligence humaine, comme comprendre ou résumer un texte.',
+    category: 'Outils & Technologies'
   }
 ]
 

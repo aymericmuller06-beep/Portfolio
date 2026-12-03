@@ -5,6 +5,7 @@ import { getDefinitionByAcronym } from '../../data/definitions'
 import { getContrastColor } from '../../utils/contrast'
 import Carrousel from '../../components/Carrousel'
 import Gantt from '../../components/Gantt'
+import Definition from '../../components/Definition'
 import Modal from '../../components/Modal'
 import { useModal } from '../../hooks/useModal'
 import { Link } from 'react-router-dom'
@@ -108,15 +109,13 @@ export default function BaseConnaissances() {
       titre: "Plan d'action et procédures",
       texte: "Procédures de migration et de maintenance pour harmoniser le travail de l'équipe.",
       couleur: 'text-info',
-      livrable: 'L3',
       preuve: "plan d'action"
     },
     {
       titre: 'Pilotage de la migration',
       texte: "Suivi partagé de l'avancement, client par client, pour faire avancer l'équipe ensemble.",
       couleur: 'text-warning',
-      livrable: 'L2',
-      preuve: 'suivi excel'
+      preuve: 'suivi Excel'
     }
   ]
 
@@ -196,7 +195,7 @@ export default function BaseConnaissances() {
             <div className="col-lg-6">
               <p className="lead text-muted text-intro-sm"> En tant que membre du service
                 {' '}<button className="modal-trigger-btn" onClick={hotlineModal.open}>HotLine</button>, je maintiens notre base de connaissances
-                {' '}<button className="modal-trigger-btn" onClick={sharepointModal.open}>SharePoint</button>, qui regroupe toutes les informations techniques de nos clients. Jamais restructurée depuis la création de l'entreprise, elle n'était plus adaptée aux nouveaux employés ni à l'IA : j'ai proposé de mener sa restructuration et sa migration.</p>
+                {' '}<button className="modal-trigger-btn" onClick={sharepointModal.open}>SharePoint</button>, qui regroupe toutes les informations techniques de nos clients. Jamais restructurée depuis la création de l'entreprise, elle n'était plus adaptée aux nouveaux employés ni à l'<Definition terme="IA" /> : j'ai proposé de mener sa restructuration et sa migration.</p>
             </div>
           </div>
 
@@ -219,7 +218,7 @@ export default function BaseConnaissances() {
               <div className="card h-100 border-0 shadow-sm text-center p-3">
                 <i className="fa-solid fa-euro-sign text-warning icon-sm mb-2"></i>
                 <div className="fw-bold">0 € de surcoût</div>
-                <small className="text-muted">Outils déjà en place (SharePoint, Vaultwarden)</small>
+                <small className="text-muted">Outils déjà en place (<Definition terme="SharePoint" />, <Definition terme="Vaultwarden" />)</small>
               </div>
             </div>
             <div className="col-6 col-lg-3">
@@ -330,11 +329,11 @@ export default function BaseConnaissances() {
                     </tr>
                     <tr>
                       <td className="fw-bold text-info text-nowrap">Could</td>
-                      <td className="text-muted">Archiver les données obsolètes, reformuler les procédures, consolider la base avec un agent IA</td>
+                      <td className="text-muted">Archiver les données obsolètes, reformuler les procédures, consolider la base avec un agent <Definition terme="IA" /></td>
                     </tr>
                     <tr>
                       <td className="fw-bold text-muted text-nowrap">Won't</td>
-                      <td className="text-muted">Créer des données clients, changer le fonctionnement de base du SharePoint</td>
+                      <td className="text-muted">Créer des données clients, changer le fonctionnement de base du <Definition terme="SharePoint" /></td>
                     </tr>
                   </tbody>
                 </table>
@@ -370,14 +369,14 @@ export default function BaseConnaissances() {
                     </tr>
                     <tr>
                       <td className="fw-semibold"><span className="text-primary me-2">L4</span>Archive des clients obsolètes</td>
-                      <td className="text-muted">Données des anciens clients, conservées en sécurité hors du SharePoint</td>
+                      <td className="text-muted">Données des anciens clients, conservées en sécurité hors du <Definition terme="SharePoint" /></td>
                       <td className="text-nowrap">L2</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
-            <h5 className="fw-semibold mb-3 mt-5">Planning prévisionnel</h5>
+            <h5 className="fw-semibold mb-3 mt-5">Planning prévisionnel · <Definition terme="Gantt" /></h5>
             <Gantt periodes={periodesGantt} colonnes={colonnesGantt} phases={gantt} />
           </div>
         </div>
@@ -385,7 +384,7 @@ export default function BaseConnaissances() {
 
       <section className="py-4 px-3 border-bottom bg-body-secondary">
         <div className="container container-max-80">
-          <h2 className="display-5 fw-bold text-center mb-3">Ce que j'ai fait</h2>
+          <h2 className="display-5 fw-bold text-center mb-3">Mon travail</h2>
           <p className="text-center text-muted mb-4">
             Projet à mon initiative : j'ai organisé chaque étape, validée par mon superviseur avant sa mise en place.
           </p>
@@ -398,7 +397,6 @@ export default function BaseConnaissances() {
                   <h5 className="fw-semibold mb-2">{etape.titre}</h5>
                   <p className="text-muted text-desc-sm mb-3">{etape.texte}</p>
                   <div className="mt-auto d-flex flex-wrap gap-2">
-                    {etape.livrable && <span className="badge bg-primary-subtle text-primary-emphasis fw-normal">{etape.livrable}</span>}
                     {etape.preuve && <span className="badge bg-secondary-subtle text-secondary-emphasis fw-normal">Preuve : {etape.preuve}</span>}
                   </div>
                 </div>

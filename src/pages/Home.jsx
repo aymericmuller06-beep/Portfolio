@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { socialLinks } from '../config'
 import { definitions, getDefinitionByAcronym } from '../data/definitions'
 import Modal from '../components/Modal'
+import Definition from '../components/Definition'
 import { useModal } from '../hooks/useModal'
 import { getContrastColor } from '../utils/contrast'
 import profileImage from '../Img/Aymeric png.webp'
@@ -106,12 +107,12 @@ export default function Home() {
                       <span className="badge bg-success text-black me-2"><button className="modal-trigger-btn" onClick={htmlModal.open}>HTML</button></span>
                       <span className="badge bg-success text-black me-2"><button className="modal-trigger-btn" onClick={cssModal.open}>CSS</button></span>
                       <span className="badge bg-success text-black me-2"><button className="modal-trigger-btn" onClick={scssModal.open}>SCSS</button></span>
-                      <span className="badge bg-success text-black">JavaScript</span>
+                      <span className="badge bg-success text-black"><Definition terme="JavaScript" /></span>
                     </div>
                     <div className="d-flex align-items-center mb-2">
-                      <span className="badge bg-success text-black me-2">React</span>
-                      <span className="badge bg-success text-black me-2">Bootstrap</span>
-                      <span className="badge bg-success text-black">Responsive Design</span>
+                      <span className="badge bg-success text-black me-2"><Definition terme="React" /></span>
+                      <span className="badge bg-success text-black me-2"><Definition terme="Bootstrap" /></span>
+                      <span className="badge bg-success text-black"><Definition terme="Responsive Design" /></span>
                     </div>
                   </div>
                 </div>
@@ -126,15 +127,15 @@ export default function Home() {
                   </div>
                   <div className="mb-3">
                     <div className="d-flex align-items-center mb-2">
-                      <span className="badge bg-success text-black me-2">Windows Server</span>
-                      <span className="badge bg-success text-black me-2">Linux</span>
-                      <span className="badge bg-success text-black">Active Directory</span>
+                      <span className="badge bg-success text-black me-2"><Definition terme="Windows Server" /></span>
+                      <span className="badge bg-success text-black me-2"><Definition terme="Linux" /></span>
+                      <span className="badge bg-success text-black"><Definition terme="Active Directory" /></span>
                     </div>
                     <div className="d-flex align-items-center mb-2">
                       <span className="badge bg-success text-black me-2">
                         <button className="modal-trigger-btn" onClick={tcpModal.open}>Réseaux TCP/IP</button>
                       </span>
-                      <span className="badge bg-success text-black me-2">Virtualisation</span>
+                      <span className="badge bg-success text-black me-2"><Definition terme="Virtualisation" /></span>
                     </div>
                   </div>
                 </div>
@@ -148,14 +149,14 @@ export default function Home() {
                     <h5 className="card-title mb-0 ms-3">Outils & Technologies</h5>
                   </div>
                   <div className="d-flex flex-wrap gap-2">
-                    <span className="badge bg-success text-black">Git / GitHub</span>
+                    <span className="badge bg-success text-black"><Definition terme="Git" /> / <Definition terme="GitHub" /></span>
                     <span className="badge bg-success text-black">
                       <button className="modal-trigger-btn" onClick={vsCodeModal.open}>VS Code</button>
                     </span>
-                    <span className="badge bg-success text-black">Vite</span>
-                    <span className="badge bg-success text-black">Docker</span>
-                    <span className="badge bg-success text-black">Figma</span>
-                    <span className="badge bg-success text-black">Agile</span>
+                    <span className="badge bg-success text-black"><Definition terme="Vite" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Docker" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Figma" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Agile" /></span>
                   </div>
                 </div>
               </div>

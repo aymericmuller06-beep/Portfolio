@@ -3,7 +3,8 @@ import { Fragment } from 'react'
 /**
  * Diagramme de Gantt
  * - periodes : libellés des colonnes de temps
- * - colonnes : ordre des colonnes, { periode: index } ou { jalon: n, titre }
+ * - colonnes : ordre des colonnes, { periode: index } ou { jalon: n, titre, libelle? }
+ *              (libelle : version JSX du titre affichée dans la ligne, le titre restant l'info-bulle)
  * - phases   : [{ nom, couleur, taches: [{ id, nom, owner, duree, debut, fin }] }]
  *
  * Chaque jalon s'affiche sur sa propre ligne, juste après la phase qu'il clôture
@@ -59,7 +60,7 @@ export default function Gantt({ periodes = [], colonnes = [], phases = [] }) {
                 ))}
                 {(jalonsParFin[finDePhase(phase)] || []).map((jalon) => (
                   <tr key={`j${jalon.jalon}`} className="gantt-ligne-jalon">
-                    <td className="gantt-tache"><span className="text-danger fw-semibold me-2">J{jalon.jalon}</span>{jalon.titre}</td>
+                    <td className="gantt-tache"><span className="text-danger fw-semibold me-2">J{jalon.jalon}</span>{jalon.libelle ?? jalon.titre}</td>
                     <td></td>
                     <td className="text-nowrap">0 jour</td>
                     {colonnes.map((col) => col.jalon ? (
