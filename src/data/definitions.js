@@ -179,14 +179,14 @@ export const definitions = [
     acronym: 'Hardware',
     fullName: 'Matériel informatique',
     description: 'Ensemble des composants physiques d\'un ordinateur : processeur, mémoire, disque dur, cartes réseau, etc.',
-    category: 'Infrastructure'
+    category: 'Systèmes & Réseaux'
   },
   {
     id: 27,
     acronym: 'IoT',
     fullName: 'Internet of Things (Internet des Objets)',
     description: 'Réseau de dispositifs physiques, capteurs et logiciels connectés à Internet pour collecter et échanger des données sans intervention humaine.',
-    category: 'Technologie'
+    category: 'Systèmes & Réseaux'
   },
   {
     id: 28,

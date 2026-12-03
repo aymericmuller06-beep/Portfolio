@@ -1,46 +1,62 @@
-import { useEffect, useState } from 'react'
-import { definitions, searchDefinitions } from '../data/definitions'
+import { useEffect, useMemo, useState } from 'react'
+import { definitions } from '../data/definitions'
 import { getContrastColor } from '../utils/contrast'
+
+// Couleur de chaque catégorie, dans l'ordre d'affichage des filtres
+const couleursCategories = {
+  'Formation': '#0dcaf0',
+  'Développement Web': '#dc3545',
+  'Systèmes & Réseaux': '#ffc107',
+  'Outils & Technologies': '#52b788',
+  'Gestion de Projet': '#b75299',
+  'Sécurité & Conformité': '#fd7e14'
+}
+const couleurParDefaut = '#0d6efd'
+
+const getCategoryColor = (category) => couleursCategories[category] || couleurParDefaut
+
+// Catégories connues d'abord, puis celles qui n'auraient pas encore de couleur
+const categories = [
+  ...Object.keys(couleursCategories),
+  ...new Set(definitions.map((def) => def.category).filter((cat) => !couleursCategories[cat]))
+]
+
+const correspond = (def, terme) =>
+  def.acronym.toLowerCase().includes(terme) ||
+  def.fullName.toLowerCase().includes(terme) ||
+  def.description.toLowerCase().includes(terme)
 
 export default function Annuaire() {
   const [searchTerm, setSearchTerm] = useState('')
+  const [categorieActive, setCategorieActive] = useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const getCategoryColor = (category) => {
-    const colors = {
-      'Formation': {
-        gradient: '#0dcaf0',
-        badge: 'bg-info',
-        badgeColor: '#0dcaf0'
-      },
-      'Développement Web': {
-        gradient: '#dc3545',
-        badge: 'bg-danger',
-        badgeColor: '#dc3545'
-      },
-      'Systèmes & Réseaux': {
-        gradient: '#ffc107',
-        badge: 'bg-warning',
-        badgeColor: '#ffc107'
-      },
-      'Outils & Technologies': {
-        gradient: '#52b788',
-        badge: 'bg-success',
-        badgeColor: '#52b788'
-      },
-      'Gestion de Projet': {
-        gradient: '#b75299',
-        badge: 'bg-purple',
-        badgeColor: '#b75299'
-      }
-    }
-    return colors[category] || { gradient: '#0d6efd', badge: 'bg-primary', badgeColor: '#0d6efd' }
-  }
+  const terme = searchTerm.trim().toLowerCase()
 
-  const filteredDefinitions = searchTerm ? searchDefinitions(searchTerm) : definitions
+  // Résultats de la recherche, toutes catégories confondues (sert aux compteurs des filtres)
+  const resultatsRecherche = useMemo(
+    () => (terme ? definitions.filter((def) => correspond(def, terme)) : definitions),
+    [terme]
+  )
+
+  const filteredDefinitions = categorieActive
+    ? resultatsRecherche.filter((def) => def.category === categorieActive)
+    : resultatsRecherche
+
+  // Regroupement par catégorie, termes triés par ordre alphabétique
+  const groupes = categories
+    .map((categorie) => ({
+      categorie,
+      definitions: filteredDefinitions
+        .filter((def) => def.category === categorie)
+        .sort((a, b) => a.acronym.localeCompare(b.acronym, 'fr', { sensitivity: 'base' }))
+    }))
+    .filter((groupe) => groupe.definitions.length > 0)
+
+  const compter = (categorie) => resultatsRecherche.filter((def) => def.category === categorie).length
 
   return (
   <>
@@ -57,7 +73,7 @@ export default function Annuaire() {
 
     <section className="py-5 px-4">
       <div className="container">
-        <div className="row mb-5">
+        <div className="row mb-4">
           <div className="col-lg-8 mx-auto">
             <div className="input-group input-group-lg">
               <span className="input-group-text bg-body border-0">
@@ -66,59 +82,108 @@ export default function Annuaire() {
               <input
                 type="text"
                 className="form-control border-0 py-3 border-accent-bottom"
-                placeholder="Rechercher un acronyme ou une définition..."
+                placeholder={categorieActive ? `Rechercher dans « ${categorieActive} »...` : 'Rechercher un acronyme ou une définition...'}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
+              {searchTerm && (
+                <button
+                  className="btn border-0 border-accent-bottom text-muted"
+                  onClick={() => setSearchTerm('')}
+                  aria-label="Effacer la recherche"
+                >
+                  <i className="fa-solid fa-xmark"></i>
+                </button>
+              )}
             </div>
           </div>
         </div>
+
+        <div className="d-flex flex-wrap justify-content-center gap-2 mb-5">
+          <button
+            className={`filtre-categorie${categorieActive === null ? ' is-active' : ''}`}
+            style={{ '--couleur': 'var(--bs-primary)', '--couleur-texte': 'var(--bg-surface)' }}
+            onClick={() => setCategorieActive(null)}
+          >
+            Toutes
+            <span className="filtre-compte">{resultatsRecherche.length}</span>
+          </button>
+          {categories.map((categorie) => {
+            const couleur = getCategoryColor(categorie)
+            const nombre = compter(categorie)
+            return (
+              <button
+                key={categorie}
+                className={`filtre-categorie${categorieActive === categorie ? ' is-active' : ''}`}
+                style={{ '--couleur': couleur, '--couleur-texte': getContrastColor(couleur) }}
+                onClick={() => setCategorieActive(categorieActive === categorie ? null : categorie)}
+                disabled={nombre === 0 && categorieActive !== categorie}
+                aria-pressed={categorieActive === categorie}
+              >
+                <span className="filtre-pastille"></span>
+                {categorie}
+                <span className="filtre-compte">{nombre}</span>
+              </button>
+            )
+          })}
+        </div>
+
         {filteredDefinitions.length > 0 ? (
-          <div className="row g-4">
-            {filteredDefinitions.map(def => (
-              <div key={def.id} className="col-lg-12">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body">
-                    <div className="row align-items-start">
-                      <div className="col-auto">
-                        <div
-                          className="icon-box"
-                          style={{
-                            background: getCategoryColor(def.category).badgeColor,
-                            color: '#ffffff'
-                          }}
-                        >
-                          {def.acronym.substring(0, 3)}
+          groupes.map((groupe) => (
+            <div key={groupe.categorie} className="mb-5">
+              <h2 className="h5 fw-semibold d-flex align-items-center gap-2 mb-3">
+                <span className="filtre-pastille" style={{ '--couleur': getCategoryColor(groupe.categorie) }}></span>
+                {groupe.categorie}
+                <span className="text-muted fw-normal small">{groupe.definitions.length}</span>
+              </h2>
+              <div className="row g-4">
+                {groupe.definitions.map(def => (
+                  <div key={def.id} className="col-lg-12">
+                    <div className="card border-0 shadow-sm h-100">
+                      <div className="card-body">
+                        <div className="row align-items-start">
+                          <div className="col-auto">
+                            <div
+                              className="icon-box"
+                              style={{
+                                background: getCategoryColor(def.category),
+                                color: getContrastColor(getCategoryColor(def.category))
+                              }}
+                            >
+                              {def.acronym.substring(0, 3)}
+                            </div>
+                          </div>
+                          <div className="col">
+                            <h5 className="card-title mb-2">
+                              <strong>{def.acronym}</strong>
+                            </h5>
+                            <p className="text-muted mb-2 text-desc-sm">
+                              <strong>{def.fullName}</strong>
+                            </p>
+                            <p className="card-text mb-0 line-height-1-6">
+                              {def.description}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="col">
-                        <div className="d-flex align-items-center gap-2 mb-2">
-                          <h5 className="card-title mb-0">
-                            <strong>{def.acronym}</strong>
-                          </h5>
-                          <span className={`badge ${getCategoryColor(def.category).badge}`} style={{ color: getContrastColor(getCategoryColor(def.category).badgeColor) }}>
-                            {def.category}
-                          </span>
-                        </div>
-                        <p className="text-muted mb-2 text-desc-sm">
-                          <strong>{def.fullName}</strong>
-                        </p>
-                        <p className="card-text mb-0 line-height-1-6">
-                          {def.description}
-                        </p>
                       </div>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))
         ) : (
           <div className="text-center py-5">
             <i className="fa-solid fa-search text-muted icon-lg" style={{ display: 'block', marginBottom: '1rem' }}></i>
             <p className="text-muted">
               Aucune définition trouvée pour "<strong>{searchTerm}</strong>"
+              {categorieActive && <> dans « {categorieActive} »</>}
             </p>
+            {categorieActive && (
+              <button className="btn btn-outline-primary btn-sm" onClick={() => setCategorieActive(null)}>
+                Chercher dans toutes les catégories
+              </button>
+            )}
           </div>
         )}
 

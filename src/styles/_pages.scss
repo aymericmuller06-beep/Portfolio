@@ -169,3 +169,56 @@
   max-width: 700px;
   margin: 0 auto;
 }
+
+/* Annuaire : filtres par catégorie (--couleur / --couleur-texte définies en ligne) */
+.filtre-categorie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--couleur);
+  }
+
+  &.is-active {
+    background-color: var(--couleur);
+    border-color: var(--couleur);
+    color: var(--couleur-texte);
+
+    .filtre-pastille {
+      background-color: currentColor;
+    }
+
+    .filtre-compte {
+      color: inherit;
+      opacity: 0.8;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.filtre-pastille {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--couleur);
+  flex-shrink: 0;
+}
+
+.filtre-compte {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
