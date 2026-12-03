@@ -13,8 +13,8 @@
   --c-light-bg: #f8f8f8;
   --c-light-surface: #ffffff;
   --c-light-text: #1a1a1a;
-  --c-light-text-muted: #666666;
-  --c-light-border: #eeeeee;
+  --c-light-text-muted: #595959;
+  --c-light-border: #e0e0e0;
   --c-light-accent: #2d6a4f;
   --c-light-accent-light: #40916c;
   --c-light-accent-lighter: #52b788;
@@ -43,6 +43,19 @@
   --bs-dark-rgb:         26, 26, 26;
   --bs-secondary-bg:     var(--c-light-surface);
   --bs-secondary-bg-rgb: 255, 255, 255;
+}
+
+/* Light : texte jaune / cyan assombri pour rester lisible sur fond clair */
+[data-bs-theme="light"] {
+  .text-warning {
+    color: #a16207 !important;
+  }
+
+  .text-info,
+  .modal-title,
+  .gallery-modal-title {
+    color: #0b7285 !important;
+  }
 }
 
 /* Palette Dark Theme */

@@ -143,17 +143,14 @@ export default function Carrousel({ items = [], showTitle = false }) {
       </div>
 
       {hasMultiple && (
-        <div className="d-flex justify-content-center gap-2 mt-4">
+        <div className="d-flex justify-content-center align-items-center gap-2 mt-4">
           {items.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className="rounded-circle pagination-dot"
-              style={{
-                backgroundColor: idx === currentIndex ? 'var(--bs-primary)' : 'var(--bg-surface)',
-                border: 'none'
-              }}
+              className={`pagination-dot${idx === currentIndex ? ' is-active' : ''}`}
               aria-label={`Aller à l'item ${idx + 1}`}
+              aria-current={idx === currentIndex}
             />
           ))}
         </div>

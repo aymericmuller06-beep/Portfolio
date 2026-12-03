@@ -292,6 +292,34 @@ export const definitions = [
     fullName: 'Back-end',
     description: 'Partie d\'une application ou d\'un site web qui gère la logique, les bases de données et les serveurs.',
     category: 'Outils & Technologies'
+  },
+  {
+    id: 43,
+    acronym: 'SharePoint',
+    fullName: 'Microsoft SharePoint',
+    description: 'Plateforme cloud de Microsoft permettant de stocker, organiser et partager des documents et des sites internes au sein d\'une entreprise.',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 44,
+    acronym: 'Vaultwarden',
+    fullName: 'Vaultwarden',
+    description: 'Serveur auto-hébergé compatible avec le gestionnaire de mots de passe Bitwarden, utilisé comme coffre-fort pour stocker les données sensibles.',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 45,
+    acronym: 'Cycle en V',
+    fullName: 'Cycle en V',
+    description: 'Méthode de gestion de projet séquentielle où chaque étape de conception est associée à une étape de validation. Adaptée aux projets dont le besoin est stable et défini à l\'avance.',
+    category: 'Gestion de Projet'
+  },
+  {
+    id: 46,
+    acronym: 'MoSCoW',
+    fullName: 'Must have, Should have, Could have, Won\'t have',
+    description: 'Méthode de priorisation qui classe les tâches d\'un projet en quatre niveaux : indispensable, importante, souhaitable et exclue.',
+    category: 'Gestion de Projet'
   }
 ]
 
