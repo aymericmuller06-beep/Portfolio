@@ -13,21 +13,21 @@ import { useModal } from '../../hooks/useModal'
 const NVBimage = new URL('../../Img/NVB.webp', import.meta.url).href
 
 const crmPdf = new URL('../../Img/CRM Nice volleyball - Gestion de projet IRIS.pdf', import.meta.url).href
-const crmPreview = new URL('../../Img/Gestion de proj CRM NICE.png', import.meta.url).href
+const crmPreview = new URL('../../Img/Gestion de proj CRM NICE.webp', import.meta.url).href
 
 const RACI = 'https://docs.google.com/spreadsheets/d/18OlagBLWm_W4wWc6CsgUYbAXz637wBlW4IR48dBREc0/edit?usp=sharing'
-const RACIPreview = new URL('../../Img/Matrice RACI.png', import.meta.url).href
+const RACIPreview = new URL('../../Img/Matrice RACI.webp', import.meta.url).href
 
 const PresFinale = 'https://canva.link/23v7iolfs7glgoi'
-const PresFinalePreview = new URL('../../Img/PresFinale.png', import.meta.url).href
+const PresFinalePreview = new URL('../../Img/PresFinale.webp', import.meta.url).href
 
-const MVP = new URL('../../Img/MVP.png', import.meta.url).href
+const MVP = new URL('../../Img/MVP.webp', import.meta.url).href
 
-const login = new URL('../../Img/Screenshot CRM NVB/login.png', import.meta.url).href
-const contacts = new URL('../../Img/Screenshot CRM NVB/contacts.png', import.meta.url).href
-const dashboard = new URL('../../Img/Screenshot CRM NVB/dashboard.png', import.meta.url).href
-const events = new URL('../../Img/Screenshot CRM NVB/events.png', import.meta.url).href
-const stats = new URL('../../Img/Screenshot CRM NVB/stats.png', import.meta.url).href
+const login = new URL('../../Img/Screenshot CRM NVB/login.webp', import.meta.url).href
+const contacts = new URL('../../Img/Screenshot CRM NVB/contacts.webp', import.meta.url).href
+const dashboard = new URL('../../Img/Screenshot CRM NVB/dashboard.webp', import.meta.url).href
+const events = new URL('../../Img/Screenshot CRM NVB/events.webp', import.meta.url).href
+const stats = new URL('../../Img/Screenshot CRM NVB/stats.webp', import.meta.url).href
 
 
 

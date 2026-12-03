@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import AzurLogo from '../Img/Azurinfo.png'
-import AzurLogoLight from '../Img/AzurinfoLight.png'
+import AzurLogo from '../Img/AzurinfoLogo.webp'
+import AzurLogoLight from '../Img/AzurinfoLogoLight.webp'
 import AzurinfoImage from '../Img/Azurinfo.webp'
 import { definitions, getDefinitionByAcronym } from '../data/definitions'
 import { companyLinks } from '../config'

@@ -10,21 +10,21 @@ import Modal from '../../components/Modal'
 import { useModal } from '../../hooks/useModal'
 import { Link } from 'react-router-dom'
 
-const Sharepointimage = new URL('../../Img/sharepoint.jpeg', import.meta.url).href
+const Sharepointimage = new URL('../../Img/sharepoint.webp', import.meta.url).href
 
 
 
 const cadragepreuve = "https://drive.google.com/file/d/1q6YluYEUDYaUQWhMmWP4u07c-i2xFgXk/view?usp=sharing"
-const cadragepreuveimg = new URL('../../Img/Cadragewiki.png', import.meta.url).href
+const cadragepreuveimg = new URL('../../Img/Cadragewiki.webp', import.meta.url).href
 
 const procedurepreuve = "https://drive.google.com/file/d/13bbmP7Pfrs5tBZ9eD46xvcIHN_aDF37Q/view?usp=sharing"
-const procedurepreuveimg = new URL('../../Img/plandactionwiki.png', import.meta.url).href
+const procedurepreuveimg = new URL('../../Img/plandactionwiki.webp', import.meta.url).href
 
 const wikisuivi = "https://docs.google.com/spreadsheets/d/1cvwP20C04irCfPr0ek8RUM24zCa1ckqfvB-9j_fFfak/edit?usp=drive_link"
-const wikisuiviimg = new URL('../../Img/suiviwiki.png', import.meta.url).href
+const wikisuiviimg = new URL('../../Img/suiviwiki.webp', import.meta.url).href
 
 const synthese = "https://docs.google.com/document/d/1Hd5oQqlcYd3-LMCrMVBjls1me6XW_sReIxA2rtdl_mk/edit?usp=sharing"
-const syntheseimg = new URL('../../Img/synthesepremierannee.png', import.meta.url).href
+const syntheseimg = new URL('../../Img/synthesepremierannee.webp', import.meta.url).href
 
 
 
