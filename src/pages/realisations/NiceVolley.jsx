@@ -4,6 +4,8 @@ import { realisations, allReferentiels, referentielCategories } from '../../data
 import { getDefinitionByAcronym } from '../../data/definitions'
 import { getContrastColor } from '../../utils/contrast'
 import Carrousel from '../../components/Carrousel'
+import Gantt from '../../components/Gantt'
+import Definition from '../../components/Definition'
 import GalerieModale from '../../components/GalerieModale'
 import Modal from '../../components/Modal'
 import { useModal } from '../../hooks/useModal'
@@ -49,6 +51,7 @@ export default function NiceVolley() {
   const frontModal = useModal()
   const backModal = useModal()
   const SISRModal = useModal()
+  const moscowModal = useModal()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -98,38 +101,121 @@ export default function NiceVolley() {
   const preuves = [
     {
       type: 'pdf',
-      title: "Documentation de l'équipe Gestion de projet",
-      description: "Document complet regroupant tout les outils et travail effectué le long de la semaine par l'équipe.",
+      title: "Documentation de gestion de projet",
+      description: <>Périmètre, <Definition terme="MVP" />, <Definition terme="MoSCoW" />, échanges client et points d'avancement de la semaine.</>,
       image: crmPreview,
       link: crmPdf
     },
     {
       title: "MVP",
-      description: "Le MVP (Minimum Viable Product) est la version la plus simple du CRM qui permet de répondre aux besoins principaux du club.",
+      description: <>La version minimale du <Definition terme="CRM" /> qui répond aux besoins principaux du club.</>,
       image: MVP,
       link: MVP,
       linkText: "Voir le MVP"
     },
     {
       title: "Matrice RACI",
-      description: "Matrice de responsabilités définissant les rôles et responsabilités de chaque pôle dans le projet pour chaque tâche.",
+      description: <>Le rôle de chaque pôle sur chaque tâche du projet (<Definition terme="RACI" />).</>,
       image: RACIPreview,
       link: RACI,
       linkText: "Voir la RACI"
     },
     {
       title: "Présentation finale",
-      description: "Présentation finale du projet, que nous avons utilisé pour présenter le CRM au client",
+      description: <>Présentation utilisée pour la restitution du <Definition terme="CRM" /> au client.</>,
       image: PresFinalePreview,
       link: PresFinale,
       linkText: "Voir la présentation"
     }
   ]
 
+  const etapes = [
+    {
+      titre: 'Cadrage',
+      texte: <>Périmètre <Definition terme="IN / OUT" />, <Definition terme="MVP" /> et priorisation <Definition terme="MoSCoW" />.</>,
+      couleur: 'text-primary',
+      preuve: 'documentation'
+    },
+    {
+      titre: 'Coordination des pôles',
+      texte: <>Matrice <Definition terme="RACI" /> et <Definition terme="Kanban" /> / <Definition terme="Gantt" /> sur <Definition terme="Notion" /> pour répartir et suivre les tâches.</>,
+      couleur: 'text-purple',
+      preuve: 'matrice RACI'
+    },
+    {
+      titre: 'Relation client',
+      texte: <>Précisions sur les <Definition terme="API" />, relance pour l'accès <Definition terme="Weezevent" />, question du <Definition terme="DPO" /> et mentions légales manquantes signalées.</>,
+      couleur: 'text-info',
+      preuve: 'documentation'
+    },
+    {
+      titre: 'Suivi et restitution',
+      texte: <>Points d'avancement matin et soir, puis présentation finale du <Definition terme="CRM" /> au client.</>,
+      couleur: 'text-warning',
+      preuve: 'présentation finale'
+    }
+  ]
+
+  // Planning de la semaine, reconstitué depuis les points d'avancement
+  const periodesGantt = ['Mar. 16/05', 'Mer. 17/05', 'Jeu. 18/05', 'Ven. 19/05']
+  const colonnesGantt = [
+    { periode: 0 },
+    {
+      jalon: 1,
+      titre: 'Socle technique prêt : base de données, premières routes API, Docker',
+      libelle: <>Socle technique prêt : base de données, premières routes <Definition terme="API" />, <Definition terme="Docker" /></>
+    },
+    { periode: 1 }, { periode: 2 }, { periode: 3 },
+    { jalon: 2, titre: 'Restitution du CRM au client', libelle: <>Restitution du <Definition terme="CRM" /> au client</> }
+  ]
+  const gantt = [
+    {
+      nom: 'Phase 1 · Socle technique',
+      couleur: 'bg-primary',
+      taches: [
+        { id: '1.1', nom: <>Script <Definition terme="SQL" /> et base <Definition terme="PostgreSQL" /></>, owner: <>Pôle <Definition terme="Merise" /></>, duree: '1 jour', debut: 0, fin: 0 },
+        { id: '1.2', nom: <><Definition terme="Docker" /> de développement</>, owner: <>Pôle <Definition terme="SISR" /></>, duree: '1 jour', debut: 0, fin: 0 },
+        { id: '1.3', nom: <>Premières routes <Definition terme="API" /></>, owner: <>Pôle <Definition terme="Back-end">Backend</Definition></>, duree: '1 jour', debut: 0, fin: 0 },
+        { id: '1.4', nom: <><Definition terme="RACI" /> V1 et <Definition terme="Gantt" /> V1</>, owner: 'Gestion de projet', duree: '1 jour', debut: 0, fin: 0 }
+      ]
+    },
+    {
+      nom: 'Phase 2 · Fonctionnalités',
+      couleur: 'bg-info',
+      taches: [
+        { id: '2.1', nom: <>Connexion <Definition terme="API" /> <Definition terme="Weezevent" /></>, owner: <>Pôle <Definition terme="Back-end">Backend</Definition></>, duree: '2 jours', debut: 1, fin: 2 },
+        { id: '2.2', nom: <>Routes statistiques et <Definition terme="Segment">segments</Definition></>, owner: <>Pôle <Definition terme="Back-end">Backend</Definition></>, duree: '1 jour', debut: 1, fin: 1 },
+        { id: '2.3', nom: <>Synchronisation <Definition terme="Brevo" /></>, owner: <>Pôle <Definition terme="Back-end">Backend</Definition></>, duree: '1 jour', debut: 1, fin: 1 },
+        { id: '2.4', nom: <>Fiche contact et <Definition terme="Dashboard">dashboard</Definition></>, owner: <>Pôle <Definition terme="Front-end">Frontend</Definition></>, duree: '1 jour', debut: 1, fin: 1 },
+        { id: '2.5', nom: <>Script de sauvegarde <Definition terme="PostgreSQL" /></>, owner: <>Pôle <Definition terme="SISR" /></>, duree: '1 jour', debut: 1, fin: 1 },
+        { id: '2.6', nom: <>Documentation <Definition terme="RGPD" /></>, owner: <>Pôle <Definition terme="RGPD" /></>, duree: '1 jour', debut: 1, fin: 1 }
+      ]
+    },
+    {
+      nom: 'Phase 3 · Sécurisation et restitution',
+      couleur: 'bg-warning',
+      taches: [
+        { id: '3.1', nom: 'Authentification et protection des routes', owner: <>Pôles <Definition terme="Back-end">Backend</Definition> / <Definition terme="Front-end">Frontend</Definition></>, duree: '1 jour', debut: 2, fin: 2 },
+        { id: '3.2', nom: 'Checklist sécurité', owner: <>Pôle <Definition terme="SISR" /></>, duree: '1 jour', debut: 2, fin: 2 },
+        { id: '3.3', nom: 'Vidéo et présentation PowerPoint', owner: 'Gestion de projet', duree: '2 jours', debut: 1, fin: 2 },
+        { id: '3.4', nom: 'Restitution au client', owner: 'Gestion de projet', duree: '1 jour', debut: 3, fin: 3 }
+      ]
+    }
+  ]
+
+  const fonctionnalites = [
+    { titre: 'Statistiques', texte: <>Affluence et contacts, récupérés par <Definition terme="API" /> depuis <Definition terme="Weezevent" /> et <Definition terme="Brevo" />.</> },
+    { titre: 'Segments', texte: <>Les nouveaux contacts d'un événement ajoutés à un <Definition terme="Segment">segment</Definition> <Definition terme="Brevo" />.</> },
+    { titre: 'Contacts', texte: "Tous les contacts récupérés, consultables au même endroit." },
+    { titre: 'Synchronisation', texte: "Des boutons pour mettre à jour les données à la demande." },
+    { titre: 'Connexion', texte: "Un mot de passe réserve l'accès à l'administration du club." },
+    { titre: 'Identité du club', texte: "Le logo et les couleurs du club niçois." }
+  ]
+
   return (
     <>
       <section className="py-4 px-3 text-center border-bottom hero-section hero-section--small">
-        <div className="container-max-900">
+        <div className="container-max-80">
           <button 
             onClick={() => navigate('/pages/realisations')}
             className="btn btn-link text-decoration-none mb-3"
@@ -139,345 +225,305 @@ export default function NiceVolley() {
           <h1 className="responsive-title responsive-title--medium">
             {realisation.title}
           </h1>
-          <p className="text-muted no-margin no-padding">CRM pour Customer Relationship Management*</p>
+          <p className="text-muted no-margin no-padding"><Definition terme="CRM" /> pour Customer Relationship Management*</p>
         </div>
       </section>
 
       <section className="py-4 px-3 border-bottom">
-        <div className="container-max-80">
-          <h2 className="display-5 fw-bold text-center mb-3">Introduction</h2>
-          
-          {/* Texte + Image */}
-          <div className="row g-3 d-flex justify-content-center align-items-center mb-4">
-            <div className="col-lg-6">
-              <p className="lead text-muted text-intro-sm">
-                L'équipe administrative du Club de Nice Volley-Ball a approché ma classe, 
-                {' '}<button className="modal-trigger-btn" onClick={irisModal.open}>IRIS</button>
-                {' '}lors de ma première année afin de mettre au point un outil de 
-                {' '}<button className="modal-trigger-btn" onClick={crmModal.open}>CRM</button>
-                {' '}interne. Notre correspondant, Alexandre, est venu lors d'un de nos cours afin de nous expliquer ses besoins.
-              </p>
-            </div>
-            
-            <div className="col-lg-6">
-              <div className="card border-0 shadow-sm h-300 flex-center bg-light-subtle overflow-hidden">
+        <div className="container container-max-80">
+
+          <div className="row g-5 d-flex justify-content-center align-items-center mb-4">
+            <div className="col-lg-3">
+              <div className="card border-0 shadow-sm flex-center bg-light-subtle overflow-hidden">
                 <div className="card-body text-center p-0">
                   <img 
                     src={NVBimage}
                     alt="Club Nice Volley-Ball"
-                    className="img-fill"
+                    className="img-cover h-200"
                   />
                 </div>
               </div>
             </div>
+            <div className="col-lg-6">
+              <p className="lead text-muted text-intro-sm">
+                L'équipe administrative du Nice Volley-Ball a sollicité ma classe
+                {' '}<button className="modal-trigger-btn" onClick={irisModal.open}>IRIS</button>
+                {' '}pour concevoir un
+                {' '}<button className="modal-trigger-btn" onClick={crmModal.open}>CRM</button>
+                {' '}interne. Avec mon binôme, j'étais en charge de la gestion de projet et du lien avec le client.
+              </p>
+            </div>
           </div>
-          
-          {/* Cartes en horizontal */}
-          <div className="row g-3">
-            <div className="col-md-6 col-lg-4">
+
+          <div className="row g-3 mt-4 px-5">
+            <div className="col-6 col-lg-3">
+              <div className="card h-100 border-0 shadow-sm text-center p-3">
+                <i className="fa-solid fa-calendar-days text-primary icon-sm mb-2"></i>
+                <div className="fw-bold">1 semaine intensive</div>
+                <small className="text-muted">Mai 2026</small>
+              </div>
+            </div>
+            <div className="col-6 col-lg-3">
+              <div className="card h-100 border-0 shadow-sm text-center p-3">
+                <i className="fa-solid fa-users text-info icon-sm mb-2"></i>
+                <div className="fw-bold">Classe <Definition terme="IRIS" /> 1 · 6 pôles</div>
+                <small className="text-muted">Coordonnés par notre binôme</small>
+              </div>
+            </div>
+            <div className="col-6 col-lg-3">
+              <div className="card h-100 border-0 shadow-sm text-center p-3">
+                <i className="fa-solid fa-plug text-warning icon-sm mb-2"></i>
+                <div className="fw-bold">2 <Definition terme="API" /> connectées</div>
+                <small className="text-muted"><Definition terme="Weezevent" /> et <Definition terme="Brevo" /></small>
+              </div>
+            </div>
+            <div className="col-6 col-lg-3">
+              <div className="card h-100 border-0 shadow-sm text-center p-3">
+                <i className="fa-solid fa-bullseye text-danger icon-sm mb-2"></i>
+                <div className="fw-bold"><Definition terme="MVP" /> en 4 pages</div>
+                <small className="text-muted">Login, <Definition terme="Dashboard">dashboard</Definition>, contacts, statistiques</small>
+              </div>
+            </div>
+          </div>
+
+          <div className="row g-4 mt-4 px-5">
+            <h5 className="fw-semibold mb-3">Constat</h5>
+            <p className="text-muted text-body-justified mb-0">
+              Les données du club étaient éparpillées (<Definition terme="Weezevent" />, <Definition terme="Brevo" />, fichiers <Definition terme="Excel" />), le mailing restait manuel et les supporters n'étaient pas suivis d'un événement à l'autre.
+            </p>
+          </div>
+          <div className="row g-4 mt-4 px-5 mb-5">
+            <div className="col-lg-6">
+              <h5 className="fw-semibold mb-3">Parties prenantes</h5>
+              <ul className="list-unstyled text-muted mb-0">
+                <li className="mb-2"><strong>Administration du NVB</strong> : commanditaire et utilisateur final</li>
+                <li className="mb-2"><strong>Notre binôme</strong> : gestion de projet et lien avec le client</li>
+                <li>
+                  <strong>6 pôles techniques</strong> :
+                  {' '}<button className="modal-trigger-btn" onClick={rgpdModal.open}>RGPD</button>,
+                  {' '}<button className="modal-trigger-btn" onClick={meriseModal.open}>Merise</button> /
+                  {' '}<button className="modal-trigger-btn" onClick={bddModal.open}>BDD</button>, Maquettage,
+                  {' '}<button className="modal-trigger-btn" onClick={frontModal.open}>Frontend</button>,
+                  {' '}<button className="modal-trigger-btn" onClick={backModal.open}>Backend</button>,
+                  {' '}<button className="modal-trigger-btn" onClick={SISRModal.open}>SISR</button>
+                </li>
+              </ul>
+            </div>
+            <div className="col-lg-6">
+              <h5 className="fw-semibold mb-3">Hors périmètre · <Definition terme="IN / OUT" /></h5>
+              <ul className="list-unstyled text-muted mb-0">
+                <li className="mb-2"><strong>Site du club</strong> : pas de refonte, le <Definition terme="CRM" /> reste interne</li>
+                <li className="mb-2"><strong>Licences</strong> : elles passent par la fédération</li>
+                <li className="mb-2"><strong>Billetterie</strong> : <Definition terme="Weezevent" /> reste l'outil de vente</li>
+                <li><strong>Mailing</strong> : on s'appuie sur <Definition terme="Brevo" /> sans le remplacer</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="row g-4 mt-5 px-5 mb-5">
+            <div className="col-md-6">
               <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body p-3">
-                  <h5 className="card-title fw-semibold text-primary mb-2">
-                    <i className="fa-solid fa-database me-2"></i>Centraliser les données
-                  </h5>
-                  <p className="card-text text-muted text-desc-sm-no-margin">
-                    Le club utilise deux outils :
-                    {' '}<button className="modal-trigger-btn" onClick={weezeventModal.open}>Weezevent</button>
-                    {' '}et 
-                    {' '}<button className="modal-trigger-btn" onClick={brevoModal.open}>Brevo</button>
-                    . Notre 
-                    {' '}<button className="modal-trigger-btn" onClick={crmModal.open}>CRM</button>
-                    {' '} devait centraliser et synchroniser les informations de ces deux sources.
+                <div className="card-body">
+                  <h5 className="card-title fw-semibold text-warning mb-3">Centraliser les données</h5>
+                  <p className="card-text text-muted text-desc-sm">
+                    Réunir les données de
+                    {' '}<button className="modal-trigger-btn" onClick={weezeventModal.open}>Weezevent</button> et
+                    {' '}<button className="modal-trigger-btn" onClick={brevoModal.open}>Brevo</button>, récupérées par
+                    {' '}<button className="modal-trigger-btn" onClick={APIModal.open}>API</button>, dans une seule base.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="col-md-6 col-lg-4">
+            <div className="col-md-6">
               <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body p-3">
-                  <h5 className="card-title fw-semibold text-warning mb-2">
-                    <i className="fa-solid fa-users me-2"></i>Suivi des clients
-                  </h5>
-                  <p className="card-text text-muted text-desc-sm-no-margin">
-                    Le principal problème du club était que le suivi client se faisait très difficilement entre les événements à cause d'une utilisation trop manuelle.
+                <div className="card-body">
+                  <h5 className="card-title fw-semibold text-info mb-3">Suivre les supporters</h5>
+                  <p className="card-text text-muted text-desc-sm">
+                    Une fiche par contact et des statistiques utiles, comme l'affluence.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="col-md-6 col-lg-4">
+            <div className="col-md-6">
               <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body p-3">
-                  <h5 className="card-title fw-semibold text-info mb-2">
-                    <i className="fa-solid fa-hand-holding-heart me-2"></i>Facilité d'utilisation
-                  </h5>
-                  <p className="card-text text-muted text-desc-sm-no-margin">
-                    Notre 
-                    {' '}<button className="modal-trigger-btn" onClick={crmModal.open}>CRM</button>
-                    {' '} devait rendre les processus de démarche client bien plus simple et rapide pour le club.
+                <div className="card-body">
+                  <h5 className="card-title fw-semibold text-purple mb-3">Faciliter le mailing</h5>
+                  <p className="card-text text-muted text-desc-sm">
+                    Créer des
+                    {' '}<button className="modal-trigger-btn" onClick={segmentModal.open}>segments</button> de contacts et les envoyer vers <Definition terme="Brevo" /> en quelques clics.
                   </p>
                 </div>
               </div>
             </div>
+
+            <div className="col-md-6">
+              <div className="card h-100 border-0 shadow-sm">
+                <div className="card-body">
+                  <h5 className="card-title fw-semibold text-primary mb-3">Rester simple</h5>
+                  <p className="card-text text-muted text-desc-sm">
+                    Une interface compréhensible par n'importe quel membre de l'administration.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="px-5 mb-5">
+            <h5 className="fw-semibold mb-3">Méthode</h5>
+            <p className="text-muted text-body-justified mb-4">
+              Projet découpé en <Definition terme="WBS" />, puis suivi en
+              {' '}<button className="modal-trigger-btn" onClick={kanbanModal.open}>Kanban</button> sur <Definition terme="Notion" />. La matrice
+              {' '}<button className="modal-trigger-btn" onClick={raciModal.open}>RACI</button> fixe le rôle de chaque pôle, et le
+              {' '}<button className="modal-trigger-btn" onClick={mvpModal.open}>MVP</button> définit ce qui doit être livré en une semaine.
+            </p>
+
+            <h5 className="fw-semibold mb-3">
+              Priorisation
+              {' '}<button className="modal-trigger-btn" onClick={moscowModal.open}>MoSCoW</button>
+            </h5>
+            <div className="card border-0 shadow-sm overflow-hidden">
+              <div className="table-responsive">
+                <table className="table table-hover align-middle table-projet">
+                  <thead>
+                    <tr>
+                      <th>Priorité</th>
+                      <th>Tâches</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-desc-sm">
+                    <tr>
+                      <td className="fw-bold text-danger text-nowrap">Must</td>
+                      <td className="text-muted">Base <Definition terme="PostgreSQL" />, connexion <Definition terme="Weezevent" />, synchronisation <Definition terme="Brevo" />, pages contacts et <Definition terme="Dashboard">dashboard</Definition>, segmentation simple, <Definition terme="Docker" /> de développement</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-bold text-warning text-nowrap">Should</td>
+                      <td className="text-muted">Authentification et deux rôles, détection des doublons, historique des synchronisations, sauvegarde automatique</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-bold text-info text-nowrap">Could</td>
+                      <td className="text-muted">Production <Definition terme="Nginx" /> + <Definition terme="HTTPS" />, graphiques avancés, tests automatisés, <Definition terme="CI/CD" /></td>
+                    </tr>
+                    <tr>
+                      <td className="fw-bold text-muted text-nowrap">Won't</td>
+                      <td className="text-muted">Application mobile, espace supporter public, paiement intégré, refonte du site du club</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h5 className="fw-semibold mb-3 mt-5">Livrables</h5>
+            <div className="card border-0 shadow-sm overflow-hidden">
+              <div className="table-responsive">
+                <table className="table table-hover align-middle table-projet">
+                  <thead>
+                    <tr>
+                      <th>Livrable</th>
+                      <th>Contenu</th>
+                      <th>Dépend de</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-desc-sm">
+                    <tr>
+                      <td className="fw-semibold"><span className="text-primary me-2">L1</span><Definition terme="CRM" /> fonctionnel</td>
+                      <td className="text-muted">Login, <Definition terme="Dashboard">dashboard</Definition>, contacts et statistiques, synchronisés avec <Definition terme="Weezevent" /> et <Definition terme="Brevo" /></td>
+                      <td className="text-nowrap">L2</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-semibold"><span className="text-primary me-2">L2</span>Cahier des charges</td>
+                      <td className="text-muted">Les besoins du club et le périmètre du projet</td>
+                      <td className="text-muted">—</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-semibold"><span className="text-primary me-2">L3</span><Definition terme="README" /></td>
+                      <td className="text-muted">Documentation technique du code et de l'installation</td>
+                      <td className="text-nowrap">L1</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-semibold"><span className="text-primary me-2">L4</span>Vidéo de présentation</td>
+                      <td className="text-muted">Démonstration fonctionnelle du <Definition terme="CRM" /></td>
+                      <td className="text-nowrap">L1</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-semibold"><span className="text-primary me-2">L5</span>Présentation finale</td>
+                      <td className="text-muted">Restitution du projet au client</td>
+                      <td className="text-nowrap">L1, L4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h5 className="fw-semibold mb-3 mt-5">Planning de la semaine · <Definition terme="Gantt" /></h5>
+            <Gantt periodes={periodesGantt} colonnes={colonnesGantt} phases={gantt} />
           </div>
         </div>
       </section>
 
       <section className="py-4 px-3 border-bottom bg-body-secondary">
-        <div className="container-max-80">
-          <h2 className="display-5 fw-bold text-center mb-4">Ce qu'on a fait</h2>
-          <p className="text-center text-body-justified mb-2">
-            Notre travail ne consistait pas à remplacer les outils existants, mais à créer un 
-            {' '}<button className="modal-trigger-btn" onClick={layerModal.open}>Layer</button>
-            {' '}pour centraliser et faciliter l'accès aux données. De ce fait, l'outil récupère bien plus que ce qu'il n'envoie.
+        <div className="container container-max-80">
+          <h2 className="display-5 fw-bold text-center mb-3">Mon travail</h2>
+          <p className="text-center text-muted mb-4">
+            En binôme, nous avons piloté le projet : coordonner les 6 pôles et faire le lien avec le client.
           </p>
-          <p className="text-start text-muted text-body-justified mb-4">
-            Voici les images du 
-            {' '}<button className="modal-trigger-btn" onClick={crmModal.open}>CRM</button>
-            {' '}au bout de la semaine intensive :
-          </p>
-          
-          <GalerieModale images={screenshotsGalerie} />
 
-          <div className="row g-4 mt-3">
-            <div className="col-lg-6">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-4">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-chart-line text-warning icon-sm"></i>
-                    <h5 className="card-title text-warning mb-0 ms-3">Affichages de statistiques</h5>
+          <div className="row g-4 mt-2 px-5 mb-5">
+            {etapes.map((etape, idx) => (
+              <div key={etape.titre} className="col-md-6 col-lg-3">
+                <div className="card-dark border-0 h-100 shadow-sm p-4 d-flex flex-column">
+                  <span className={`display-6 fw-bold ${etape.couleur} mb-2`}>{String(idx + 1).padStart(2, '0')}</span>
+                  <h5 className="fw-semibold mb-2">{etape.titre}</h5>
+                  <p className="text-muted text-desc-sm mb-3">{etape.texte}</p>
+                  <div className="mt-auto d-flex flex-wrap gap-2">
+                    {etape.preuve && <span className="badge bg-secondary-subtle text-secondary-emphasis fw-normal">Preuve : {etape.preuve}</span>}
                   </div>
-                  <p className="text-muted mb-0">
-                    Statistiques venue par 
-                    {' '}<button className="modal-trigger-btn" onClick={APIModal.open}>API</button>
-                    {' '}depuis 
-                    {' '}<button className="modal-trigger-btn" onClick={weezeventModal.open}>Weezevent</button>
-                    {' '}et 
-                    {' '}<button className="modal-trigger-btn" onClick={brevoModal.open}>Brevo</button>
-                    .
-                  </p>
                 </div>
               </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-4">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-envelope text-info icon-sm"></i>
-                    <h5 className="card-title text-info mb-0 ms-3">Création de 
-                      {' '}<button className="modal-trigger-btn" onClick={segmentModal.open}>segments</button>
-                      </h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Possibilité de récupérer les nouveaux contacts du dernier événement et de les ajouter à un
-                    {' '}<button className="modal-trigger-btn" onClick={segmentModal.open}>Segment</button>
-                    {' '}<button className="modal-trigger-btn" onClick={brevoModal.open}>Brevo</button>
-                    .
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-4">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-users text-info icon-sm"></i>
-                    <h5 className="card-title text-info mb-0 ms-3">Visualisation des contacts</h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Possibilité de visualiser tous les contacts récupérés.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-4">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-lock text-warning icon-sm"></i>
-                    <h5 className="card-title text-warning mb-0 ms-3">Connexion simple à mot de passe</h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Une connexion simple avec un mot de passe pour ne pas laisser l'accès à tous, mais seulement à l'équipe administrative du club.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-4">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-volleyball text-warning icon-sm"></i>
-                    <h5 className="card-title text-warning mb-0 ms-3">Identité du club</h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Le site garde l'identité forte du club niçois en utilisant le logo et les couleurs du club.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-4">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-sync text-info icon-sm"></i>
-                    <h5 className="card-title text-info mb-0 ms-3">Boutons de synchronisation</h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Des boutons de synchronisation permettent de mettre à jour les informations en temps réel.
-                  </p>
-                </div>
-              </div>
-            </div>
-
+            ))}
           </div>
-
         </div>
       </section>
 
       <section className="py-4 px-3 border-bottom">
-        <div className="container-max-80 mb-5">
-          <div className="d-flex justify-content-center align-items-center mb-4 gap-3">
-            <h2 className="display-5 fw-bold text-center mb-4">Ce que j'ai fait</h2>
-            <span className="badge bg-info fw-normal mb-3 me-3" style={{color: getContrastColor('#0dcaf0')}}>
-              <i className="fa-solid fa-info me-2"></i>Preuves en fin de la page
-            </span>
+        <div className="container container-max-80">
+          <h2 className="display-5 fw-bold text-center mb-3">Le résultat</h2>
+          <p className="text-center text-muted mb-4">
+            Un
+            {' '}<button className="modal-trigger-btn" onClick={layerModal.open}>Layer</button>
+            {' '}au-dessus des outils du club : il centralise leurs données sans les remplacer.
+          </p>
+
+          <GalerieModale images={screenshotsGalerie} />
+
+          <div className="row g-4 mt-3 px-5 mb-4">
+            {fonctionnalites.map((fonctionnalite) => (
+              <div key={fonctionnalite.titre} className="col-md-6 col-lg-4">
+                <div className="card h-100 border-0 shadow-sm">
+                  <div className="card-body">
+                    <h5 className="card-title fw-semibold mb-2">{fonctionnalite.titre}</h5>
+                    <p className="card-text text-muted text-desc-sm mb-0">{fonctionnalite.texte}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-
-          <p className="text-center text-body-justified">
-            En binôme, j'ai été responsable de la gestion globale du projet et de la coordination avec le client. Nous avons coordonné les 5 équipes thématiques par le biais d'outils tels que la matrice 
-            {' '}<button className="modal-trigger-btn" onClick={raciModal.open}>RACI</button>
-            , le 
-            {' '}<button className="modal-trigger-btn" onClick={kanbanModal.open}>Kanban</button>
-            , le 
-            {' '}<button className="modal-trigger-btn" onClick={mvpModal.open}>MVP</button>
-            {' '}, etc... pour assurer la cohérence du projet final.
-          </p>
-
-          <p className="text-start text-muted text-body-justified mb-4">
-            Voici les 5 équipes qui ont participées à la réalisation du projet:
-          </p>
-
-           <div className="row g-5 mt-3 px-5 mb-5">
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-2">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-chart-line text-primary icon-sm"></i>
-                    <h5 className="card-title text-primary mb-0 ms-3">Pôle 
-                      {' '}<button className="modal-trigger-btn" onClick={rgpdModal.open}>RGPD</button>
-                    </h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Pôle en charge de la conformité du projet avec le RGPD.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-2">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-envelope text-danger icon-sm"></i>
-                    <h5 className="card-title text-danger mb-0 ms-3">Pôle 
-                      {' '}<button className="modal-trigger-btn" onClick={meriseModal.open}>Merise</button>
-                      {' '} / conception 
-                      {' '}<button className="modal-trigger-btn" onClick={bddModal.open}>BDD</button>
-                    </h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Pôle en charge de la conception et de la gestion de la base de données.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-2">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-users text-info icon-sm"></i>
-                    <h5 className="card-title text-info mb-0 ms-3">Pôle Maquettage</h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Pôle en charge de la création et de la gestion des maquettes.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-2">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-lock text-warning icon-sm"></i>
-                    <h5 className="card-title text-warning mb-0 ms-3">Pôle 
-                      {' '}<button className="modal-trigger-btn" onClick={frontModal.open}>Frontend</button>
-                    </h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Pôle en charge du développement et de la gestion de l'interface utilisateur.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-2">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-volleyball text-purple icon-sm"></i>
-                    <h5 className="card-title text-purple mb-0 ms-3">Pôle 
-                      {' '}<button className="modal-trigger-btn" onClick={backModal.open}>Backend</button> 
-                    </h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Pôle en charge du développement et de la gestion du serveur et des bases de données.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6 mt-4">
-              <div className="card-dark border-0 h-100 shadow-sm bg-main p-2">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-sync text-pink icon-sm"></i>
-                    <h5 className="card-title text-pink mb-0 ms-3">Pôle 
-                      {' '}<button className="modal-trigger-btn" onClick={SISRModal.open}>SISR</button> 
-                      {' '}/ Déploiement
-                    </h5>
-                  </div>
-                  <p className="text-muted mb-0">
-                    Pôle en charge du déploiement et de la gestion des infrastructures réseau et systèmes.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <p className="text-center text-body-justified text-primary fw-bold mb-5">
-            A la fin du projet, c'est le pôle de gestion de projet qui avait la responsabilité de présenter l'entierté du rendu au client lors d'une présentation finale.
-          </p>
         </div>
       </section>
 
       <section className="py-4 px-3 border-bottom bg-body-secondary">
-        <div className="container">
-          <h2 className="display-5 fw-bold text-center mb-5">Bilan</h2>
-          
-          <p className="text-start text-body-justified">
-            Ce projet m'a permis d'améliorer ma vision de la gestion de projet. J'ai pu voir la difficulté, même à plusieurs et sur une petit échelle, de coordiner des équipes. Malgré la difficulté, le projet a été enmené à son termes et le client était très satisfait.
+        <div className="container container-max-80">
+          <h2 className="display-5 fw-bold text-center mb-4">Bilan</h2>
+          <p className="text-center text-muted">
+            <Definition terme="CRM" /> livré et présenté en fin de semaine, client très satisfait. J'en retiens la difficulté de coordonner plusieurs équipes, même sur un projet court.
           </p>
-          
         </div>
       </section>
 
       <section className="py-4 px-3 border-bottom">
         <div className="container">
           <h2 className="display-5 fw-bold text-center mb-5">Preuves & détails</h2>
-          <p className="text-start text-muted text-body-justified">
-            Voici, ci-dessous, les réalisations de mon binôme.
-          </p>
-
           {preuves && preuves.length > 0 ? (
             <Carrousel items={preuves} />
           ) : (
@@ -694,6 +740,17 @@ export default function NiceVolley() {
         onClose={backModal.close}
       >
         <p>{getDefinitionByAcronym('Back-end')?.description}</p>
+      </Modal>
+
+      <Modal 
+        isOpen={moscowModal.isOpen} 
+        title={getDefinitionByAcronym('MoSCoW')?.acronym}
+        onClose={moscowModal.close}
+      >
+        <p>
+          <strong>{getDefinitionByAcronym('MoSCoW')?.acronym}</strong> signifie <strong>"{getDefinitionByAcronym('MoSCoW')?.fullName}"</strong>.
+        </p>
+        <p>{getDefinitionByAcronym('MoSCoW')?.description}</p>
       </Modal>
 
       <Modal 
