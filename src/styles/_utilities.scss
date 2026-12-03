@@ -89,6 +89,18 @@
   border-radius: 8px;
 }
 
+// Remplit son conteneur en recadrant l'image plutôt qu'en la réduisant
+.img-cover {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+// Photo du NVB : cadrée sur le terrain plutôt que sur le plafond
+.object-position-terrain {
+  object-position: center 65%;
+}
+
 /* Image qui remplit le conteneur */
 .img-fill {
   width: 100%;

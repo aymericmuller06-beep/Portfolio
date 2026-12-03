@@ -157,7 +157,7 @@ export default function NiceVolley() {
   ]
 
   // Planning de la semaine, reconstitué depuis les points d'avancement
-  const periodesGantt = ['Mar. 16/05', 'Mer. 17/05', 'Jeu. 18/05', 'Ven. 19/05']
+  const periodesGantt = ['Mar. 16/06', 'Mer. 17/06', 'Jeu. 18/06', 'Ven. 19/06']
   const colonnesGantt = [
     { periode: 0 },
     {
@@ -233,13 +233,13 @@ export default function NiceVolley() {
         <div className="container container-max-80">
 
           <div className="row g-5 d-flex justify-content-center align-items-center mb-4">
-            <div className="col-lg-3">
-              <div className="card border-0 shadow-sm flex-center bg-light-subtle overflow-hidden">
-                <div className="card-body text-center p-0">
+            <div className="col-lg-5">
+              <div className="card border-0 shadow-sm overflow-hidden">
+                <div className="card-body p-0">
                   <img 
                     src={NVBimage}
                     alt="Club Nice Volley-Ball"
-                    className="img-cover h-200"
+                    className="img-cover h-320 object-position-terrain"
                   />
                 </div>
               </div>
@@ -260,7 +260,7 @@ export default function NiceVolley() {
               <div className="card h-100 border-0 shadow-sm text-center p-3">
                 <i className="fa-solid fa-calendar-days text-primary icon-sm mb-2"></i>
                 <div className="fw-bold">1 semaine intensive</div>
-                <small className="text-muted">Mai 2026</small>
+                <small className="text-muted">Du 16 au 19 juin 2026</small>
               </div>
             </div>
             <div className="col-6 col-lg-3">
