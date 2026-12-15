@@ -139,7 +139,7 @@ export default function AP01() {
               <div className="card h-100 border-0 shadow-sm text-center p-3">
                 <i className="fa-solid fa-user-gear text-danger icon-sm mb-2"></i>
                 <div className="fw-bold">1 seul mainteneur</div>
-                <small className="text-muted">Toute solution exigeant une équipe est refusée</small>
+                <small className="text-muted">Un seul technicien sur place.</small>
               </div>
             </div>
           </div>
