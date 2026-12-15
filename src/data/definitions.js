@@ -537,6 +537,27 @@ export const definitions = [
     fullName: 'Secure Shell',
     description: 'Protocole chiffré pour administrer une machine à distance en ligne de commande.',
     category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 78,
+    acronym: 'GLPI',
+    fullName: 'Gestionnaire Libre de Parc Informatique',
+    description: 'Logiciel open source d\'inventaire du parc informatique et de gestion des tickets d\'assistance.',
+    category: 'Outils & Technologies'
+  },
+  {
+    id: 79,
+    acronym: 'PXE',
+    fullName: 'Preboot eXecution Environment',
+    description: 'Démarrage d\'un poste par le réseau, qui permet d\'installer un système sans clé USB ni DVD.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 80,
+    acronym: 'WAPT',
+    fullName: 'WAPT (Tranquil IT)',
+    description: 'Outil de déploiement et de mise à jour des logiciels sur un parc de postes Windows.',
+    category: 'Outils & Technologies'
   }
 ]
 

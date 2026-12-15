@@ -128,11 +128,19 @@ export default function Home() {
                     <span className="badge bg-primary fw-normal">Ma spécialité</span>
                   </div>
                   <div className="d-flex flex-wrap gap-2">
-                    <span className="badge bg-success text-black"><Definition terme="TCP/IP">Réseaux TCP/IP</Definition></span>
+                    <span className="badge bg-success text-black"><Definition terme="TCP/IP">Réseaux TCP/IP</Definition> (<Definition terme="DHCP" />, <Definition terme="DNS" />)</span>
                     <span className="badge bg-success text-black"><Definition terme="Windows Server" /></span>
                     <span className="badge bg-success text-black"><Definition terme="Active Directory" /></span>
                     <span className="badge bg-success text-black"><Definition terme="Linux" /></span>
                     <span className="badge bg-success text-black"><Definition terme="Virtualisation" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="KVM" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="VLAN" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="ACL" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="OpenLDAP" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="SSH" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Packet Tracer">Cisco Packet Tracer</Definition></span>
+                    <span className="badge bg-success text-black">Déploiement de postes (<Definition terme="PXE" />, <Definition terme="WAPT" />)</span>
+                    <span className="badge bg-success text-black"><Definition terme="GLPI" /></span>
                   </div>
                 </div>
               </div>
@@ -148,7 +156,15 @@ export default function Home() {
                     <span className="badge bg-success text-black"><Definition terme="Docker" /></span>
                     <span className="badge bg-success text-black"><Definition terme="Git" /> / <Definition terme="GitHub" /></span>
                     <span className="badge bg-success text-black"><Definition terme="VS Code" /></span>
-                    <span className="badge bg-success text-black"><Definition terme="Agile" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Kanban" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Gantt" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="RACI" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="WBS" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="MoSCoW" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Vaultwarden" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="Notion" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="RGPD" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="HOTLINE">Support utilisateurs</Definition></span>
                   </div>
                 </div>
               </div>
@@ -170,6 +186,8 @@ export default function Home() {
                     <span className="badge bg-success text-black"><Definition terme="Vite" /></span>
                     <span className="badge bg-success text-black"><Definition terme="Figma" /></span>
                     <span className="badge bg-success text-black"><Definition terme="Responsive Design" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="SQL" /></span>
+                    <span className="badge bg-success text-black"><Definition terme="API" /></span>
                   </div>
                 </div>
               </div>

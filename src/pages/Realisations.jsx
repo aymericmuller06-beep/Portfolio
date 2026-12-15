@@ -29,7 +29,7 @@ export default function Realisations() {
       </section>
 
       <section className="py-5 px-4">
-        <div className="container">
+        <div className="container-fluid container-max-1600">
           <div className="row g-4">
             {realisations.map((realization) => {
               const categorie = referentielCategories[realization.category]
