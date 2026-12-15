@@ -170,7 +170,7 @@ export default function NiceVolley() {
   ]
   const gantt = [
     {
-      nom: 'Phase 1 · Socle technique',
+      nom: 'Phase 1 : Socle technique',
       couleur: 'bg-primary',
       taches: [
         { id: '1.1', nom: <>Script <Definition terme="SQL" /> et base <Definition terme="PostgreSQL" /></>, owner: <>Pôle <Definition terme="Merise" /></>, duree: '1 jour', debut: 0, fin: 0 },
@@ -180,7 +180,7 @@ export default function NiceVolley() {
       ]
     },
     {
-      nom: 'Phase 2 · Fonctionnalités',
+      nom: 'Phase 2 : Fonctionnalités',
       couleur: 'bg-info',
       taches: [
         { id: '2.1', nom: <>Connexion <Definition terme="API" /> <Definition terme="Weezevent" /></>, owner: <>Pôle <Definition terme="Back-end">Backend</Definition></>, duree: '2 jours', debut: 1, fin: 2 },
@@ -192,7 +192,7 @@ export default function NiceVolley() {
       ]
     },
     {
-      nom: 'Phase 3 · Sécurisation et restitution',
+      nom: 'Phase 3 : Sécurisation et restitution',
       couleur: 'bg-warning',
       taches: [
         { id: '3.1', nom: 'Authentification et protection des routes', owner: <>Pôles <Definition terme="Back-end">Backend</Definition> / <Definition terme="Front-end">Frontend</Definition></>, duree: '1 jour', debut: 2, fin: 2 },
@@ -266,7 +266,7 @@ export default function NiceVolley() {
             <div className="col-6 col-lg-3">
               <div className="card h-100 border-0 shadow-sm text-center p-3">
                 <i className="fa-solid fa-users text-info icon-sm mb-2"></i>
-                <div className="fw-bold">Classe <Definition terme="IRIS" /> 1 · 6 pôles</div>
+                <div className="fw-bold">Classe <Definition terme="IRIS" /> 1, 6 pôles</div>
                 <small className="text-muted">Coordonnés par notre binôme</small>
               </div>
             </div>
@@ -310,7 +310,7 @@ export default function NiceVolley() {
               </ul>
             </div>
             <div className="col-lg-6">
-              <h5 className="fw-semibold mb-3">Hors périmètre · <Definition terme="IN / OUT" /></h5>
+              <h5 className="fw-semibold mb-3">Hors périmètre (<Definition terme="IN / OUT" />)</h5>
               <ul className="list-unstyled text-muted mb-0">
                 <li className="mb-2"><strong>Site du club</strong> : pas de refonte, le <Definition terme="CRM" /> reste interne</li>
                 <li className="mb-2"><strong>Licences</strong> : elles passent par la fédération</li>
@@ -434,7 +434,7 @@ export default function NiceVolley() {
                     <tr>
                       <td className="fw-semibold"><span className="text-primary me-2">L2</span>Cahier des charges</td>
                       <td className="text-muted">Les besoins du club et le périmètre du projet</td>
-                      <td className="text-muted">—</td>
+                      <td className="text-muted"></td>
                     </tr>
                     <tr>
                       <td className="fw-semibold"><span className="text-primary me-2">L3</span><Definition terme="README" /></td>
@@ -456,7 +456,7 @@ export default function NiceVolley() {
               </div>
             </div>
 
-            <h5 className="fw-semibold mb-3 mt-5">Planning de la semaine · <Definition terme="Gantt" /></h5>
+            <h5 className="fw-semibold mb-3 mt-5">Planning de la semaine (<Definition terme="Gantt" />)</h5>
             <Gantt periodes={periodesGantt} colonnes={colonnesGantt} phases={gantt} />
           </div>
         </div>

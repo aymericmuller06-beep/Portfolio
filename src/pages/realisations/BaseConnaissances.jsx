@@ -130,7 +130,7 @@ export default function BaseConnaissances() {
   ]
   const gantt = [
     {
-      nom: 'Phase 1 · Organisation',
+      nom: 'Phase 1 : Organisation',
       couleur: 'bg-primary',
       taches: [
         { id: '1.1', nom: 'Organiser le projet en définissant un cadre', owner: 'Chef de projet', duree: '3 jours', debut: 0, fin: 2 },
@@ -138,7 +138,7 @@ export default function BaseConnaissances() {
       ]
     },
     {
-      nom: 'Phase 2 · Migration',
+      nom: 'Phase 2 : Migration',
       couleur: 'bg-info',
       taches: [
         { id: '2.1', nom: 'Migrer les données', owner: 'Équipe de réalisation', duree: '4 mois', debut: 3, fin: 6 },
@@ -147,7 +147,7 @@ export default function BaseConnaissances() {
       ]
     },
     {
-      nom: 'Phase 3 · Mise en fonction',
+      nom: 'Phase 3 : Mise en fonction',
       couleur: 'bg-warning',
       taches: [
         { id: '3.1', nom: 'Archiver les clients obsolètes', owner: 'Superviseur', duree: '1 jour', debut: 7, fin: 7 },
@@ -203,7 +203,7 @@ export default function BaseConnaissances() {
             <div className="col-6 col-lg-3">
               <div className="card h-100 border-0 shadow-sm text-center p-3">
                 <i className="fa-solid fa-calendar-days text-primary icon-sm mb-2"></i>
-                <div className="fw-bold">Mars → Juillet 2026</div>
+                <div className="fw-bold">Mars à juillet 2026</div>
                 <small className="text-muted">Calendrier prévu</small>
               </div>
             </div>
@@ -360,12 +360,12 @@ export default function BaseConnaissances() {
                     <tr>
                       <td className="fw-semibold"><span className="text-primary me-2">L2</span>Suivi de l'avancement</td>
                       <td className="text-muted">Pour chaque client migré : quoi, quand et par qui</td>
-                      <td className="text-muted">—</td>
+                      <td className="text-muted"></td>
                     </tr>
                     <tr>
                       <td className="fw-semibold"><span className="text-primary me-2">L3</span>Procédures</td>
                       <td className="text-muted">Cadre du projet, procédures de migration et de maintenance</td>
-                      <td className="text-muted">—</td>
+                      <td className="text-muted"></td>
                     </tr>
                     <tr>
                       <td className="fw-semibold"><span className="text-primary me-2">L4</span>Archive des clients obsolètes</td>
@@ -376,7 +376,7 @@ export default function BaseConnaissances() {
                 </table>
               </div>
             </div>
-            <h5 className="fw-semibold mb-3 mt-5">Planning prévisionnel · <Definition terme="Gantt" /></h5>
+            <h5 className="fw-semibold mb-3 mt-5">Planning prévisionnel (<Definition terme="Gantt" />)</h5>
             <Gantt periodes={periodesGantt} colonnes={colonnesGantt} phases={gantt} />
           </div>
         </div>
