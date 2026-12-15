@@ -198,9 +198,11 @@
 .badge-competence {
   border: none;
   border-radius: 20px;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased; /* texte blanc moins épais sur fond foncé */
   white-space: normal;
   text-align: left;
   cursor: pointer;

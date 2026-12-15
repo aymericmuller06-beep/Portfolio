@@ -442,9 +442,16 @@ export const definitions = [
   },
   {
     id: 64,
-    acronym: 'dnsmasq',
-    fullName: 'dnsmasq',
-    description: 'Logiciel léger qui assure à la fois les services DHCP et DNS, adapté aux réseaux de taille moyenne.',
+    acronym: 'Kea DHCP',
+    fullName: 'Kea DHCP',
+    description: 'Serveur DHCP open source de l\'ISC, successeur d\'ISC DHCP (obsolète depuis 2022), conçu pour les grands parcs.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 77,
+    acronym: 'BIND9',
+    fullName: 'Berkeley Internet Name Domain 9',
+    description: 'Serveur DNS open source de l\'ISC, le plus répandu sous Linux, qui résout les noms de domaine du réseau local.',
     category: 'Systèmes & Réseaux'
   },
   {

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import TableauFile from '../Img/Tableau de synthèse - MULLER Aymeric.pdf'
+import TableauFile from '../Img/Tableau de synthese - MULLER Aymeric.pdf'
 
 export default function TableauSynthese() {
   useEffect(() => {

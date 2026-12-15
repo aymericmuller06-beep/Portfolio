@@ -95,6 +95,19 @@
   max-width: 90vw;
   max-height: 90vh;
   overflow: hidden;
+
+  /* Image unique affichée sur presque tout l'écran (organigramme) */
+  &--plein-ecran {
+    width: 85vw;
+    max-width: 85vw;
+    max-height: 85vh;
+
+    .gallery-modal-content img {
+      max-width: 100%;
+      // Hauteur de la modale moins le titre, le bouton Fermer et les marges
+      max-height: calc(85vh - 170px);
+    }
+  }
 }
 
 .gallery-modal-header {

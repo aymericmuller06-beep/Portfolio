@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import AzurLogo from '../Img/AzurinfoLogo.webp'
 import AzurLogoLight from '../Img/AzurinfoLogoLight.webp'
 import AzurinfoImage from '../Img/Azurinfo.webp'
+import Organigramme from '../Img/Organigramme_2026.png'
 import { definitions, getDefinitionByAcronym } from '../data/definitions'
 import { companyLinks } from '../config'
 import Modal from '../components/Modal'
@@ -11,6 +12,7 @@ export default function MonEntreprise() {
   const [theme, setTheme] = useState('light')
   const hotlineModal = useModal()
   const statsModal = useModal()
+  const organigrammeModal = useModal()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -160,12 +162,15 @@ export default function MonEntreprise() {
           <h2 className="display-5 fw-bold mb-5 text-center">Détails supplémentaires</h2>
           <div className="row g-4">
             <div className="col-lg-4">
-              <div className="card border-0 h-100 shadow-sm disabled-card">
+              <div
+                className="card border-0 h-100 shadow-sm cursor-pointer transition-smooth card-hover-light"
+                onClick={organigrammeModal.open}
+              >
                 <div className="card-body text-center">
                   <i className="fa-solid fa-sitemap text-primary mb-3 icon-md"></i>
                   <h5 className="card-title mb-3">Organigramme</h5>
                   <p className="text-muted">Structure et organisation de l'entreprise</p>
-                  <small className="text-muted">(Non disponible)</small>
+                  <small className="text-primary text-weight-500">En savoir plus</small>
                 </div>
               </div>
             </div>
@@ -209,8 +214,22 @@ export default function MonEntreprise() {
         </p>
       </Modal>
 
-      <Modal 
-        isOpen={statsModal.isOpen} 
+      <Modal
+        isOpen={organigrammeModal.isOpen}
+        title="Organigramme 2026"
+        onClose={organigrammeModal.close}
+        className="gallery-modal gallery-modal--plein-ecran"
+      >
+        <div className="gallery-modal-content">
+          <img
+            src={Organigramme}
+            alt="Organigramme 2026 d'Azurinfo : direction, pôle administratif et pôle technique"
+          />
+        </div>
+      </Modal>
+
+      <Modal
+        isOpen={statsModal.isOpen}
         title="Statistiques Azurinfo"
         onClose={statsModal.close}
       >

@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 
-export default function Modal({ isOpen, title, children, onClose }) {
+export default function Modal({ isOpen, title, children, onClose, className = '' }) {
   if (!isOpen) return null
 
   return createPortal(
@@ -11,7 +11,7 @@ export default function Modal({ isOpen, title, children, onClose }) {
       />
       
       <div
-        className="modal-box transition-smooth"
+        className={`modal-box transition-smooth ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">

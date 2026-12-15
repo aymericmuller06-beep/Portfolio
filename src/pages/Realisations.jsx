@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { realisations, allReferentiels, referentielCategories } from '../data/realisations'
+import { realisations, referentielCategories } from '../data/realisations'
 import { getContrastColor } from '../utils/contrast'
+import Referentiels from '../components/Referentiels'
 
 export default function Realisations() {
   const navigate = useNavigate()
@@ -82,23 +83,7 @@ export default function Realisations() {
                         {realization.shortDescription}
                       </p>
 
-                      <div className="d-flex flex-wrap gap-2 mb-4">
-                        {realization.referentiels.map((refId) => {
-                          const referentiel = allReferentiels.find(ref => ref.id === refId)
-                          const bgColor = referentielCategories[referentiel?.category]?.color || 'var(--palette-green-house)'
-                          return (
-                            <button
-                              key={refId}
-                              onClick={() => navigate('/pages/tableau_synthese')}
-                              className="badge badge-competence"
-                              style={{ backgroundColor: bgColor, color: getContrastColor(bgColor) }}
-                              title={referentiel?.text}
-                            >
-                              ▸ {referentiel?.text}
-                            </button>
-                          )
-                        })}
-                      </div>
+                      <Referentiels ids={realization.referentiels} className="mb-4" />
 
                       <button
                         onClick={() => handleViewMore(realization)}

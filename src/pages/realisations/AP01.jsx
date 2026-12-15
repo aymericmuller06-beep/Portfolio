@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
-import { realisations, allReferentiels, referentielCategories } from '../../data/realisations'
-import { getContrastColor } from '../../utils/contrast'
+import { realisations } from '../../data/realisations'
 import Carrousel from '../../components/Carrousel'
 import Gantt from '../../components/Gantt'
 import Definition from '../../components/Definition'
+import Referentiels from '../../components/Referentiels'
 
 // Image d'intro : à ajouter plus tard (null affiche un emplacement vide)
 const imageIntro = null
@@ -244,9 +244,14 @@ export default function AP01() {
                       <td className="text-muted">Gratuit et open source, contrairement à <Definition terme="Windows Server" /></td>
                     </tr>
                     <tr>
-                      <td className="fw-semibold"><Definition terme="DHCP" /> et <Definition terme="DNS" /></td>
-                      <td className="text-nowrap"><Definition terme="dnsmasq" /></td>
-                      <td className="text-muted">Deux services en un, léger, sur le serveur déjà en place (ISC <Definition terme="DHCP" /> est obsolète)</td>
+                      <td className="fw-semibold"><Definition terme="DHCP" /></td>
+                      <td className="text-nowrap"><Definition terme="Kea DHCP" /></td>
+                      <td className="text-muted">Successeur maintenu d'ISC <Definition terme="DHCP" /> (obsolète depuis 2022), robuste, sur le serveur déjà en place</td>
+                    </tr>
+                    <tr>
+                      <td className="fw-semibold"><Definition terme="DNS" /></td>
+                      <td className="text-nowrap"><Definition terme="BIND9" /></td>
+                      <td className="text-muted">Serveur <Definition terme="DNS" /> de référence sous Linux, gratuit et local</td>
                     </tr>
                     <tr>
                       <td className="fw-semibold">Annuaire</td>
@@ -331,23 +336,7 @@ export default function AP01() {
           <h2 className="display-5 fw-bold text-center mb-5">Compétences acquises</h2>
           <div className="row justify-content-center">
             <div className="col-lg-10">
-              <div className="d-flex flex-wrap gap-2 justify-content-center">
-                {realisation.referentiels.map((refId) => {
-                  const referentiel = allReferentiels.find(ref => ref.id === refId)
-                  const bgColor = referentielCategories[referentiel?.category]?.color || 'var(--palette-green-house)'
-                  return (
-                    <button
-                      key={refId}
-                      onClick={() => navigate('/pages/tableau_synthese')}
-                      className="badge badge-competence"
-                      style={{ backgroundColor: bgColor, color: getContrastColor(bgColor) }}
-                      title={referentiel?.text}
-                    >
-                      ▸ {referentiel?.text}
-                    </button>
-                  )
-                })}
-              </div>
+              <Referentiels ids={realisation.referentiels} centered />
             </div>
           </div>
         </div>

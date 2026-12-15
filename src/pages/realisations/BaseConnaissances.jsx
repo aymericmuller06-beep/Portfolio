@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
-import { realisations, allReferentiels, referentielCategories } from '../../data/realisations'
+import { realisations } from '../../data/realisations'
 import { getDefinitionByAcronym } from '../../data/definitions'
 import { getContrastColor } from '../../utils/contrast'
 import Carrousel from '../../components/Carrousel'
@@ -9,6 +9,7 @@ import Definition from '../../components/Definition'
 import Modal from '../../components/Modal'
 import { useModal } from '../../hooks/useModal'
 import { Link } from 'react-router-dom'
+import Referentiels from '../../components/Referentiels'
 
 const Sharepointimage = new URL('../../Img/sharepoint.webp', import.meta.url).href
 
@@ -436,42 +437,7 @@ export default function BaseConnaissances() {
           <h2 className="display-5 fw-bold text-center mb-5">Compétences acquises</h2>
           <div className="row justify-content-center">
             <div className="col-lg-10">
-              <div className="d-flex flex-wrap gap-2 justify-content-center">
-                {realisation.referentiels.map((refId, idx) => {
-                  const referentiel = allReferentiels.find(ref => ref.id === refId)
-                  const category = referentiel ? referentielCategories[referentiel.category] : null
-                  const bgColor = category?.color || 'var(--palette-green-house)'
-                  const textColor = getContrastColor(bgColor)
-                  return (
-                    <button 
-                      key={idx} 
-                      className="badge cursor-pointer whitespace-nowrap transition-smooth" 
-                      style={{ 
-                        backgroundColor: bgColor, 
-                        color: textColor, 
-                        borderRadius: '20px', 
-                        paddingLeft: '0.75rem', 
-                        paddingRight: '0.75rem', 
-                        paddingTop: '0.5rem',
-                        paddingBottom: '0.5rem',
-                        fontSize: '0.85rem',
-                        border: 'none'
-                      }} 
-                      title={referentiel?.text}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.filter = 'brightness(0.85)'
-                        e.currentTarget.style.transform = 'scale(1.02)'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.filter = 'brightness(1)'
-                        e.currentTarget.style.transform = 'scale(1)'
-                      }}
-                    >
-                      ▸ {referentiel?.text}
-                    </button>
-                  )
-                })}
-              </div>
+              <Referentiels ids={realisation.referentiels} centered />
             </div>
           </div>
         </div>

@@ -60,7 +60,7 @@ const imagePortfolio = new URL('../Img/portfolio.webp', import.meta.url).href
 export const realisations = [
   {
     id: 4,
-    title: 'AP01 : Infrastructure réseau du campus MediaSchool',
+    title: 'Infrastructure réseau du campus MediaSchool',
     shortDescription: 'Passer d\'un réseau plat à un réseau segmenté en VLAN, avec une authentification propre à chaque utilisateur.',
     category: 'Gérer le patrimoine informatique',
     secondCategory: 'Travailler en mode projet',
@@ -79,7 +79,7 @@ export const realisations = [
     category: 'Gérer le patrimoine informatique',
     icon: 'fa-database',
     image: imageSharepoint,
-    referentiels: [1, 2, 6],
+    referentiels: [1, 2, 3, 4, 6, 15, 18],
     debut: 'Mars 2026',
     fin: 'Juillet 2026',
     status: 'Actif',
@@ -94,7 +94,7 @@ export const realisations = [
     secondCategory: 'Développer la présence en ligne',
     icon: 'fa-volleyball',
     image: imageNVB,
-    referentiels: [13, 14, 10],
+    referentiels: [13, 14, 15, 10],
     debut: '16 juin 2026',
     fin: '19 juin 2026',
     status: 'Actif',
@@ -109,8 +109,8 @@ export const realisations = [
     icon: 'fa-laptop',
     image: imagePortfolio,
     referentiels: [19, 20, 21],
-    debut: '2026',
-    fin: '2027',
+    debut: 'Septembre 2025',
+    fin: 'Juin 2027',
     status: 'Actif',
     annuaire: ['React', 'Vite', 'Bootstrap', 'Git'],
     entreprise : false
