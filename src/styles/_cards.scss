@@ -192,21 +192,22 @@
       color: var(--accent);
     }
   }
+}
 
-  .card-realisation-competence {
-    border: none;
-    border-radius: 20px;
-    padding: 0.4rem 0.7rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    white-space: normal;
-    text-align: left;
-    cursor: pointer;
-    transition: filter 0.2s ease;
+/* Badge de compétence du référentiel (cartes et pages de réalisation) */
+.badge-competence {
+  border: none;
+  border-radius: 20px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: normal;
+  text-align: left;
+  cursor: pointer;
+  transition: filter 0.2s ease;
 
-    &:hover {
-      filter: brightness(0.85);
-    }
+  &:hover {
+    filter: brightness(0.85);
   }
 }
 

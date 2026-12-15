@@ -65,6 +65,20 @@ const imagePortfolio = new URL('../Img/portfolio.webp', import.meta.url).href
 
 export const realisations = [
   {
+    id: 4,
+    title: 'AP01 : Infrastructure réseau du campus MediaSchool',
+    shortDescription: 'Passer d\'un réseau plat à un réseau segmenté en VLAN, avec une authentification propre à chaque utilisateur.',
+    category: 'Gérer le patrimoine informatique',
+    secondCategory: 'Travailler en mode projet',
+    icon: 'fa-network-wired',
+    referentiels: [1, 2, 3, 13, 17],
+    debut: 'Octobre 2026',
+    fin: 'En cours',
+    status: 'Actif',
+    annuaire: ['VLAN', 'DHCP', 'DNS', 'OpenLDAP', 'FreeRADIUS'],
+    entreprise : false
+  },
+  {
     id: 2,
     title: 'Restructuration et migration d\’un Wiki SharePoint',
     shortDescription: 'Rehabilitation et migration d’un Wiki SharePoint pour une meilleure organisation et accessibilité des informations.',

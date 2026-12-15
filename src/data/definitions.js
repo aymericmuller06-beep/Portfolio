@@ -418,6 +418,118 @@ export const definitions = [
     fullName: 'Intelligence Artificielle',
     description: 'Ensemble de techniques permettant à un programme d\'accomplir des tâches qui demandent habituellement l\'intelligence humaine, comme comprendre ou résumer un texte.',
     category: 'Outils & Technologies'
+  },
+  {
+    id: 61,
+    acronym: 'VLAN',
+    fullName: 'Virtual Local Area Network',
+    description: 'Réseau local virtuel : découpe un même réseau physique en plusieurs réseaux logiques isolés les uns des autres.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 62,
+    acronym: 'DHCP',
+    fullName: 'Dynamic Host Configuration Protocol',
+    description: 'Protocole qui attribue automatiquement une adresse IP et les paramètres réseau aux machines qui se connectent.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 63,
+    acronym: 'DNS',
+    fullName: 'Domain Name System',
+    description: 'Service qui traduit les noms de domaine (ex. pedago.iris-nice.lan) en adresses IP.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 64,
+    acronym: 'dnsmasq',
+    fullName: 'dnsmasq',
+    description: 'Logiciel léger qui assure à la fois les services DHCP et DNS, adapté aux réseaux de taille moyenne.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 65,
+    acronym: 'LDAP',
+    fullName: 'Lightweight Directory Access Protocol',
+    description: 'Protocole d\'accès à un annuaire, qui centralise les comptes des utilisateurs et des postes.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 66,
+    acronym: 'OpenLDAP',
+    fullName: 'OpenLDAP',
+    description: 'Annuaire LDAP libre et gratuit, alternative à Active Directory.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 67,
+    acronym: 'RADIUS',
+    fullName: 'Remote Authentication Dial-In User Service',
+    description: 'Protocole qui vérifie l\'identité d\'un utilisateur avant de lui donner accès au réseau (Wi-Fi, filaire).',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 68,
+    acronym: 'FreeRADIUS',
+    fullName: 'FreeRADIUS',
+    description: 'Serveur RADIUS libre et gratuit, qui peut s\'appuyer sur un annuaire comme OpenLDAP pour authentifier les utilisateurs.',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 69,
+    acronym: 'AAA',
+    fullName: 'Authentication, Authorization, Accounting',
+    description: 'Les trois fonctions du contrôle d\'accès : identifier l\'utilisateur, définir ses droits et tracer ce qu\'il fait.',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 70,
+    acronym: 'ACL',
+    fullName: 'Access Control List',
+    description: 'Liste de règles appliquée sur un routeur ou un switch, qui autorise ou bloque des flux réseau.',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 71,
+    acronym: 'CIDR',
+    fullName: 'Classless Inter-Domain Routing',
+    description: 'Notation d\'un réseau IP avec la taille de son masque, par exemple 192.168.10.0/24.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 72,
+    acronym: 'RFC',
+    fullName: 'Request For Comments',
+    description: 'Documents officiels qui définissent les normes d\'Internet et des réseaux (adressage, protocoles, nommage).',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 73,
+    acronym: 'ANSSI',
+    fullName: 'Agence nationale de la sécurité des systèmes d\'information',
+    description: 'Agence française qui publie les recommandations de sécurité informatique, notamment pour durcir les équipements réseau.',
+    category: 'Sécurité & Conformité'
+  },
+  {
+    id: 74,
+    acronym: 'Packet Tracer',
+    fullName: 'Cisco Packet Tracer',
+    description: 'Logiciel de simulation réseau de Cisco, utilisé pour concevoir et tester une architecture avant de la déployer.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 75,
+    acronym: 'KVM',
+    fullName: 'Kernel-based Virtual Machine',
+    description: 'Technologie de virtualisation intégrée à Linux, pilotée avec libvirt et virsh.',
+    category: 'Systèmes & Réseaux'
+  },
+  {
+    id: 76,
+    acronym: 'SSH',
+    fullName: 'Secure Shell',
+    description: 'Protocole chiffré pour administrer une machine à distance en ligne de commande.',
+    category: 'Systèmes & Réseaux'
   }
 ]
 

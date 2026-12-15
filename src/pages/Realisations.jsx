@@ -75,7 +75,7 @@ export default function Realisations() {
                         </button>
                       </h5>
                       <small className="text-muted mb-3">
-                        <i className="fa-regular fa-calendar me-2"></i>{realization.debut}{realization.fin && realization.fin !== realization.debut && <> → {realization.fin}</>}
+                        <i className="fa-regular fa-calendar me-2"></i>{realization.debut}{realization.fin && realization.fin !== realization.debut && <> à {realization.fin}</>}
                       </small>
 
                       <p className="card-text text-muted text-desc-sm mb-3">
@@ -90,7 +90,7 @@ export default function Realisations() {
                             <button
                               key={refId}
                               onClick={() => navigate('/pages/tableau_synthese')}
-                              className="badge card-realisation-competence"
+                              className="badge badge-competence"
                               style={{ backgroundColor: bgColor, color: getContrastColor(bgColor) }}
                               title={referentiel?.text}
                             >
