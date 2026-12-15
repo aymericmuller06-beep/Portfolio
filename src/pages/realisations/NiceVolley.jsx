@@ -545,7 +545,7 @@ export default function NiceVolley() {
                 {realisation.referentiels.map((refId, idx) => {
                   const referentiel = allReferentiels.find(ref => ref.id === refId)
                   const category = referentiel ? referentielCategories[referentiel.category] : null
-                  const bgColor = category?.color || '#2d6a4f'
+                  const bgColor = category?.color || 'var(--palette-green-house)'
                   const textColor = getContrastColor(bgColor)
                   return (
                     <button 

@@ -32,7 +32,7 @@ export default function Realisations() {
           <div className="row g-4">
             {realisations.map((realization) => {
               const categorie = referentielCategories[realization.category]
-              const couleur = categorie?.color || '#2d6a4f'
+              const couleur = categorie?.color || 'var(--palette-green-house)'
               return (
                 <div key={realization.id} className="col-md-6 col-lg-4">
                   <div className="card card-realisation border-0 shadow-sm h-100 card-hover-light">
@@ -61,7 +61,7 @@ export default function Realisations() {
                             className="badge fw-normal"
                             style={{
                               backgroundColor: referentielCategories[realization.secondCategory]?.color,
-                              color: getContrastColor(referentielCategories[realization.secondCategory]?.color || '#2d6a4f')
+                              color: getContrastColor(referentielCategories[realization.secondCategory]?.color || 'var(--palette-green-house)')
                             }}
                           >
                             {realization.secondCategory}
@@ -85,7 +85,7 @@ export default function Realisations() {
                       <div className="d-flex flex-wrap gap-2 mb-4">
                         {realization.referentiels.map((refId) => {
                           const referentiel = allReferentiels.find(ref => ref.id === refId)
-                          const bgColor = referentielCategories[referentiel?.category]?.color || '#2d6a4f'
+                          const bgColor = referentielCategories[referentiel?.category]?.color || 'var(--palette-green-house)'
                           return (
                             <button
                               key={refId}

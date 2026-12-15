@@ -170,7 +170,7 @@ export default function BaseConnaissances() {
             {realisation.title}
           </h1>
 
-          <span className="badge bg-warning fw-normal mb-3 me-3" style={{color: getContrastColor('#ffc107')}}>
+          <span className="badge bg-warning fw-normal mb-3 me-3" style={{color: getContrastColor('var(--palette-mellow)')}}>
                 Projet en rapport avec la synthèse de première année dans 
                 {' '}<Link to="/pages/mon_entreprise" className="modal-trigger-btn">"Mon entreprise"</Link>
           </span>
@@ -440,7 +440,7 @@ export default function BaseConnaissances() {
                 {realisation.referentiels.map((refId, idx) => {
                   const referentiel = allReferentiels.find(ref => ref.id === refId)
                   const category = referentiel ? referentielCategories[referentiel.category] : null
-                  const bgColor = category?.color || '#2d6a4f'
+                  const bgColor = category?.color || 'var(--palette-green-house)'
                   const textColor = getContrastColor(bgColor)
                   return (
                     <button 

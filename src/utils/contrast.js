@@ -8,13 +8,23 @@ export const hexToRgb = (hex) => {
 };
 
 export const rgbStringToRgb = (rgbString) => {
-  const match = rgbString.match(/\d+/g);
+  const match = rgbString.match(/[\d.]+/g);
   if (!match || match.length < 3) return null;
   return {
-    r: parseInt(match[0]),
-    g: parseInt(match[1]),
-    b: parseInt(match[2])
+    r: Math.round(parseFloat(match[0])),
+    g: Math.round(parseFloat(match[1])),
+    b: Math.round(parseFloat(match[2]))
   };
+};
+
+/**
+ * Remplace 'var(--nom)' par la valeur de la variable CSS (palette déclarée dans _variables.scss)
+ */
+export const resolveCssColor = (color) => {
+  const match = /^var\(\s*(--[\w-]+)\s*\)$/.exec(color.trim());
+  if (!match || typeof document === 'undefined') return color.trim();
+  const value = getComputedStyle(document.documentElement).getPropertyValue(match[1]).trim();
+  return value ? resolveCssColor(value) : color.trim();
 };
 
 export const getLuminance = (rgb) => {
@@ -39,12 +49,13 @@ export const getLuminance = (rgb) => {
 export const getContrastColor = (backgroundColor) => {
   if (!backgroundColor) return '#000000';
   
+  const color = resolveCssColor(backgroundColor);
   let rgb;
   
-  if (backgroundColor.startsWith('#')) {
-    rgb = hexToRgb(backgroundColor);
-  } else if (backgroundColor.startsWith('rgb')) {
-    rgb = rgbStringToRgb(backgroundColor);
+  if (color.startsWith('#')) {
+    rgb = hexToRgb(color);
+  } else if (color.startsWith('rgb')) {
+    rgb = rgbStringToRgb(color);
   } else {
     return '#000000'; // Défaut
   }

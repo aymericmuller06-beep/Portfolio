@@ -7,7 +7,7 @@
 }
 
 [data-bs-theme="dark"] .badge {
-  color: var(--c-dark-turquoise);
+  color: var(--highlight);
 }
 
 /* Bootstrap badges - vibrant colors with adapted text */
@@ -20,22 +20,22 @@
 }
 
 .badge.bg-warning {
-  background-color: #ffc107 !important;
+  background-color: var(--palette-mellow) !important;
   color: #000000 !important;
 }
 
 .badge.bg-info {
-  background-color: #0dcaf0 !important;
+  background-color: var(--palette-riviera) !important;
   color: #000000 !important;
 }
 
 .badge.bg-danger {
-  background-color: #dc3545 !important;
+  background-color: var(--palette-deep-red) !important;
   color: #ffffff !important;
 }
 
 .badge.bg-primary {
-  background-color: #0d6efd !important;
+  background-color: var(--palette-kind-berry) !important;
   color: #ffffff !important;
 }
 

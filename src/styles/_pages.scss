@@ -5,7 +5,7 @@
   justify-content: center;
   padding: 3rem 1rem;
   text-align: center;
-  background: linear-gradient(135deg, rgba(45, 106, 79, 0.05) 0%, rgba(82, 183, 136, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(var(--palette-green-house-rgb), 0.05) 0%, rgba(var(--accent-rgb), 0.05) 100%);
   border-bottom: 1px solid var(--border-soft);
 
   &--small {
@@ -95,27 +95,27 @@
   flex-shrink: 0;
 
   &--blue {
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    background: linear-gradient(135deg, var(--palette-kind-berry), var(--palette-blue-vinyl));
   }
 
   &--purple {
-    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    background: linear-gradient(135deg, var(--palette-magenta), var(--palette-velvet-cherry));
   }
 
   &--green {
-    background: linear-gradient(135deg, #27ae60, #229954);
+    background: linear-gradient(135deg, var(--c-light-accent-light), var(--palette-green-house));
   }
 
   &--orange {
-    background: linear-gradient(135deg, #e67e22, #d35400);
+    background: linear-gradient(135deg, var(--palette-flossy), var(--palette-hot-pink));
   }
 
   &--red {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    background: linear-gradient(135deg, var(--palette-deep-red), var(--palette-velvet-cherry));
   }
 
   &--teal {
-    background: linear-gradient(135deg, #1abc9c, #16a085);
+    background: linear-gradient(135deg, var(--palette-riviera), var(--palette-muted-blue));
   }
 }
 

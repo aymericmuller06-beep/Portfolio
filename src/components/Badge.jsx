@@ -2,7 +2,7 @@ import { getContrastColor } from '../utils/contrast'
 
 export default function Badge({ 
   children, 
-  color = '#2d6a4f',
+  color = 'var(--palette-green-house)',
   className = '',
   ...props 
 }) {

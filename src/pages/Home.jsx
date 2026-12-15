@@ -15,10 +15,10 @@ export default function Home() {
       <section className="py-5 px-4 text-center hero-section min-h-100vh">
         <div className="container-max-700">
           <div className="mb-3">
-            <span className="badge bg-warning fw-normal mb-3 me-3" style={{color: getContrastColor('#ffc107')}}>
+            <span className="badge bg-warning fw-normal mb-3 me-3" style={{color: getContrastColor('var(--palette-mellow)')}}>
               <i className="fa-solid fa-star me-2"></i>Bienvenue sur mon portfolio
             </span>
-            <span className="badge bg-info fw-normal mb-3" style={{color: getContrastColor('#0dcaf0')}}>
+            <span className="badge bg-info fw-normal mb-3" style={{color: getContrastColor('var(--palette-riviera)')}}>
               <i className="fa-solid fa-info me-2"></i>Cliquez sur les mots soulignés pour leurs significations
             </span>
           </div>

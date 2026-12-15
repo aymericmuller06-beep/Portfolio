@@ -1,33 +1,27 @@
-// Catégories de referentiels avec couleurs standards Excel
+// Catégories de referentiels (couleurs : palette déclarée dans styles/_variables.scss)
 export const referentielCategories = {
   'Gérer le patrimoine informatique': {
-    color: '#7030A0',
-    lightColor: 'rgba(112, 48, 160, 0.1)',
+    color: 'var(--palette-magenta)',
     label: 'Gérer le patrimoine informatique'
   },
   'Répondre aux incidents et aux demandes': {
-    color: '#C00000',
-    lightColor: 'rgba(192, 0, 0, 0.1)',
+    color: 'var(--palette-deep-red)',
     label: 'Répondre aux incidents et aux demandes'
   },
   'Développer la présence en ligne': {
-    color: '#0070C0',
-    lightColor: 'rgba(0, 112, 192, 0.1)',
+    color: 'var(--palette-blue-vinyl)',
     label: 'Développer la présence en ligne'
   },
   'Travailler en mode projet': {
-    color: '#FFC000',
-    lightColor: 'rgba(255, 192, 0, 0.1)',
+    color: 'var(--palette-orange)',
     label: 'Travailler en mode projet'
   },
   'Mettre à disposition des utilisateurs': {
-    color: '#70AD47',
-    lightColor: 'rgba(112, 173, 71, 0.1)',
+    color: 'var(--palette-green-house)',
     label: 'Mettre à disposition des utilisateurs'
   },
   'Organiser son développement professionnel': {
-    color: '#FFFF00',
-    lightColor: 'rgba(255, 255, 0, 0.1)',
+    color: 'var(--palette-mellow)',
     label: 'Organiser son développement professionnel'
   }
 }

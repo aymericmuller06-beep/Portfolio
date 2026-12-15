@@ -1,96 +1,205 @@
 /* ====================================
    VARIABLES ET CONFIGURATION
+   Seul endroit où les couleurs sont déclarées : le reste du site (SCSS et JSX)
+   passe par les variables CSS définies ici (--palette-*, --accent, --bs-*…).
+   Exception : le loader inline de index.html, qui s'affiche avant ce fichier.
    ==================================== */
+
+@use 'sass:color';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:string';
 
 /* Espacements */
 :root {
   --topbar-h: 56px;
 }
 
-/* Palette Light Theme */
+/* ------------------------------------
+   PALETTE DE RÉFÉRENCE
+   ------------------------------------ */
+$palette: (
+  'green-house':   #116b09,
+  'kind-berry':    #1f6bed,
+  'velvet-cherry': #6e1221,
+  'flossy':        #ff7fab,
+  'mellow':        #f4ff1e,
+  'taffy':         #e76290,
+  'hot-pink':      #ff4283,
+  'magenta':       #ff1ec7, /* « Hot Pink » n°2 de la palette */
+  'blue-vinyl':    #0759a2,
+  'deep-red':      #c60707,
+  'muted-blue':    #518dff,
+  'riviera':       #5196e8,
+);
+
+/* Neutres (fonds, textes, bordures) */
+$neutral: (
+  'light-bg':         #f8f8f8,
+  'light-surface':    #ffffff,
+  'light-text':       #1a1a1a,
+  'light-text-muted': #595959,
+  'light-border':     #e0e0e0,
+  'dark-bg':          #0f0f0f,
+  'dark-surface':     #1a1a1a,
+  'dark-text':        #e8e8e8,
+  'dark-text-muted':  #999999,
+  'dark-border':      #333333,
+);
+
+@function p($name) {
+  @return map.get($palette, $name);
+}
+
+/* Nuances : tint() mélange avec du blanc (douce, comme les verts d'origine), shade() assombrit */
+@function tint($c, $white-pct) {
+  @return color.mix(#ffffff, $c, $white-pct);
+}
+
+@function shade($c, $amount) {
+  @return color.scale($c, $lightness: $amount, $space: hsl);
+}
+
+/* "r, g, b" pour les variables Bootstrap --bs-*-rgb */
+@function rgb-triplet($c) {
+  $c: color.to-space($c, rgb);
+  @return string.unquote(
+    math.round(color.channel($c, 'red', $space: rgb)) + ', ' +
+    math.round(color.channel($c, 'green', $space: rgb)) + ', ' +
+    math.round(color.channel($c, 'blue', $space: rgb))
+  );
+}
+
+/* Couleurs dérivées */
+$green-light:         p('green-house');
+$green-light-2:       tint(p('green-house'), 25%);
+$green-light-3:       tint(p('green-house'), 45%);
+$green-dark:          tint(p('green-house'), 40%);
+$green-dark-2:        tint(p('green-house'), 55%);
+$green-dark-3:        tint(p('green-house'), 70%);
+$mellow-text:         shade(p('mellow'), -62%); /* jaune lisible sur fond clair */
+
+/* Couleurs brutes exposées en CSS (utilisables en JSX : 'var(--palette-riviera)') */
+:root {
+  @each $name, $c in $palette {
+    --palette-#{$name}: #{$c};
+    --palette-#{$name}-rgb: #{rgb-triplet($c)};
+  }
+
+  /* Orange : absent de la palette, dérivé de Mellow + Hot Pink */
+  --palette-orange: #{color.mix(p('mellow'), p('hot-pink'), 50%)};
+}
+
+/* ------------------------------------
+   THÈME CLAIR
+   ------------------------------------ */
 :root,
 [data-bs-theme="light"] {
-  --c-light-bg: #f8f8f8;
-  --c-light-surface: #ffffff;
-  --c-light-text: #1a1a1a;
-  --c-light-text-muted: #595959;
-  --c-light-border: #e0e0e0;
-  --c-light-accent: #2d6a4f;
-  --c-light-accent-light: #40916c;
-  --c-light-accent-lighter: #52b788;
-  --c-light-turquoise: #1abc9c;
-  
-  --bg-main:    var(--c-light-bg);
-  --bg-surface: var(--c-light-surface);
-  --text-main:  var(--c-light-text);
-  --text-muted: var(--c-light-text-muted);
-  --accent:     var(--c-light-accent);
+  --c-light-bg:            #{map.get($neutral, 'light-bg')};
+  --c-light-surface:       #{map.get($neutral, 'light-surface')};
+  --c-light-text:          #{map.get($neutral, 'light-text')};
+  --c-light-text-muted:    #{map.get($neutral, 'light-text-muted')};
+  --c-light-border:        #{map.get($neutral, 'light-border')};
+  --c-light-accent:        #{$green-light};
+  --c-light-accent-light:  #{$green-light-2};
+  --c-light-accent-lighter: #{$green-light-3};
+  --c-light-highlight:     #{p('blue-vinyl')};
+
+  --bg-main:     var(--c-light-bg);
+  --bg-surface:  var(--c-light-surface);
+  --text-main:   var(--c-light-text);
+  --text-muted:  var(--c-light-text-muted);
+  --accent:      var(--c-light-accent);
+  --accent-rgb:  #{rgb-triplet($green-light)};
+  --highlight:   var(--c-light-highlight);
+  --highlight-rgb: #{rgb-triplet(p('blue-vinyl'))};
   --border-soft: var(--c-light-border);
 
   /* Bootstrap overrides */
   --bs-primary:          var(--c-light-accent);
-  --bs-primary-rgb:      45, 106, 79;
+  --bs-primary-rgb:      #{rgb-triplet($green-light)};
   --bs-secondary:        var(--c-light-accent-light);
-  --bs-secondary-rgb:    64, 145, 108;
+  --bs-secondary-rgb:    #{rgb-triplet($green-light-2)};
   --bs-success:          var(--c-light-accent-lighter);
-  --bs-success-rgb:      82, 183, 136;
+  --bs-success-rgb:      #{rgb-triplet($green-light-3)};
+  --bs-info:             #{p('riviera')};
+  --bs-info-rgb:         #{rgb-triplet(p('riviera'))};
+  --bs-warning:          #{p('mellow')};
+  --bs-warning-rgb:      #{rgb-triplet(p('mellow'))};
+  --bs-danger:           #{p('deep-red')};
+  --bs-danger-rgb:       #{rgb-triplet(p('deep-red'))};
   --bs-body-bg:          var(--c-light-bg);
   --bs-body-color:       var(--c-light-text);
-  --bs-link-color:       var(--c-light-accent);
-  --bs-link-hover-color: var(--c-light-text);
+  --bs-link-color:           #{p('kind-berry')};
+  --bs-link-color-rgb:       #{rgb-triplet(p('kind-berry'))};
+  --bs-link-hover-color:     #{p('blue-vinyl')};
+  --bs-link-hover-color-rgb: #{rgb-triplet(p('blue-vinyl'))};
   --bs-border-color:     var(--c-light-border);
   --bs-dark:             var(--c-light-text);
-  --bs-dark-rgb:         26, 26, 26;
+  --bs-dark-rgb:         #{rgb-triplet(map.get($neutral, 'light-text'))};
   --bs-secondary-bg:     var(--c-light-surface);
-  --bs-secondary-bg-rgb: 255, 255, 255;
+  --bs-secondary-bg-rgb: #{rgb-triplet(map.get($neutral, 'light-surface'))};
 }
 
-/* Light : texte jaune / cyan assombri pour rester lisible sur fond clair */
+/* Light : texte jaune / bleu assombri pour rester lisible sur fond clair */
 [data-bs-theme="light"] {
   .text-warning {
-    color: #a16207 !important;
+    color: #{$mellow-text} !important;
   }
 
   .text-info,
   .modal-title,
   .gallery-modal-title {
-    color: #0b7285 !important;
+    color: var(--palette-blue-vinyl) !important;
   }
 }
 
-/* Palette Dark Theme */
+/* ------------------------------------
+   THÈME SOMBRE
+   ------------------------------------ */
 [data-bs-theme="dark"] {
-  --c-dark-bg: #0f0f0f;
-  --c-dark-surface: #1a1a1a;
-  --c-dark-text: #e8e8e8;
-  --c-dark-text-muted: #999999;
-  --c-dark-border: #333333;
-  --c-dark-accent: #52b788;
-  --c-dark-accent-light: #74c69d;
-  --c-dark-accent-lighter: #95d5b2;
-  --c-dark-turquoise: #17d4c4;
-  
-  --bg-main:    var(--c-dark-bg);
-  --bg-surface: var(--c-dark-surface);
-  --text-main:  var(--c-dark-text);
-  --text-muted: var(--c-dark-text-muted);
-  --accent:     var(--c-dark-accent);
+  --c-dark-bg:             #{map.get($neutral, 'dark-bg')};
+  --c-dark-surface:        #{map.get($neutral, 'dark-surface')};
+  --c-dark-text:           #{map.get($neutral, 'dark-text')};
+  --c-dark-text-muted:     #{map.get($neutral, 'dark-text-muted')};
+  --c-dark-border:         #{map.get($neutral, 'dark-border')};
+  --c-dark-accent:         #{$green-dark};
+  --c-dark-accent-light:   #{$green-dark-2};
+  --c-dark-accent-lighter: #{$green-dark-3};
+  --c-dark-highlight:      #{p('riviera')};
+
+  --bg-main:     var(--c-dark-bg);
+  --bg-surface:  var(--c-dark-surface);
+  --text-main:   var(--c-dark-text);
+  --text-muted:  var(--c-dark-text-muted);
+  --accent:      var(--c-dark-accent);
+  --accent-rgb:  #{rgb-triplet($green-dark)};
+  --highlight:   var(--c-dark-highlight);
+  --highlight-rgb: #{rgb-triplet(p('riviera'))};
   --border-soft: var(--c-dark-border);
 
   /* Bootstrap overrides */
   --bs-primary:          var(--c-dark-accent);
-  --bs-primary-rgb:      82, 183, 136;
+  --bs-primary-rgb:      #{rgb-triplet($green-dark)};
   --bs-secondary:        var(--c-dark-accent-light);
-  --bs-secondary-rgb:    116, 198, 157;
+  --bs-secondary-rgb:    #{rgb-triplet($green-dark-2)};
   --bs-success:          var(--c-dark-accent-lighter);
-  --bs-success-rgb:      149, 213, 178;
+  --bs-success-rgb:      #{rgb-triplet($green-dark-3)};
+  --bs-info:             #{p('riviera')};
+  --bs-info-rgb:         #{rgb-triplet(p('riviera'))};
+  --bs-warning:          #{p('mellow')};
+  --bs-warning-rgb:      #{rgb-triplet(p('mellow'))};
+  --bs-danger:           #{p('hot-pink')}; /* le rouge foncé manque de contraste sur fond noir */
+  --bs-danger-rgb:       #{rgb-triplet(p('hot-pink'))};
   --bs-body-bg:          var(--c-dark-bg);
   --bs-body-color:       var(--c-dark-text);
-  --bs-link-color:       var(--c-dark-accent);
-  --bs-link-hover-color: var(--c-dark-text);
+  --bs-link-color:           #{p('muted-blue')};
+  --bs-link-color-rgb:       #{rgb-triplet(p('muted-blue'))};
+  --bs-link-hover-color:     #{p('riviera')};
+  --bs-link-hover-color-rgb: #{rgb-triplet(p('riviera'))};
   --bs-border-color:     var(--c-dark-border);
   --bs-dark:             var(--c-dark-text);
-  --bs-dark-rgb:         232, 232, 232;
+  --bs-dark-rgb:         #{rgb-triplet(map.get($neutral, 'dark-text'))};
   --bs-secondary-bg:     var(--c-dark-surface);
-  --bs-secondary-bg-rgb: 26, 26, 26;
+  --bs-secondary-bg-rgb: #{rgb-triplet(map.get($neutral, 'dark-surface'))};
 }

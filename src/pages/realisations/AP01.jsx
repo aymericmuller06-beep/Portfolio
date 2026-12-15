@@ -334,7 +334,7 @@ export default function AP01() {
               <div className="d-flex flex-wrap gap-2 justify-content-center">
                 {realisation.referentiels.map((refId) => {
                   const referentiel = allReferentiels.find(ref => ref.id === refId)
-                  const bgColor = referentielCategories[referentiel?.category]?.color || '#2d6a4f'
+                  const bgColor = referentielCategories[referentiel?.category]?.color || 'var(--palette-green-house)'
                   return (
                     <button
                       key={refId}

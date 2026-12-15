@@ -4,14 +4,14 @@ import { getContrastColor } from '../utils/contrast'
 
 // Couleur de chaque catégorie, dans l'ordre d'affichage des filtres
 const couleursCategories = {
-  'Formation': '#0dcaf0',
-  'Développement Web': '#dc3545',
-  'Systèmes & Réseaux': '#ffc107',
-  'Outils & Technologies': '#52b788',
-  'Gestion de Projet': '#b75299',
-  'Sécurité & Conformité': '#fd7e14'
+  'Formation': 'var(--palette-riviera)',
+  'Développement Web': 'var(--palette-deep-red)',
+  'Systèmes & Réseaux': 'var(--palette-mellow)',
+  'Outils & Technologies': 'var(--palette-green-house)',
+  'Gestion de Projet': 'var(--palette-taffy)',
+  'Sécurité & Conformité': 'var(--palette-orange)'
 }
-const couleurParDefaut = '#0d6efd'
+const couleurParDefaut = 'var(--palette-kind-berry)'
 
 const getCategoryColor = (category) => couleursCategories[category] || couleurParDefaut
 

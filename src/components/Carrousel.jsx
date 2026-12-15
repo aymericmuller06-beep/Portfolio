@@ -57,7 +57,7 @@ export default function Carrousel({ items = [], showTitle = false }) {
                   <div 
                     className="position-absolute top-0 end-0 m-2"
                     style={{
-                      backgroundColor: '#dc3545',
+                      backgroundColor: 'var(--palette-deep-red)',
                       color: 'white',
                       padding: '0.5rem 0.75rem',
                       borderRadius: '8px',
