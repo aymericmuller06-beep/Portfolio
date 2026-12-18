@@ -3,6 +3,7 @@ import { definitions, getDefinitionByAcronym } from '../data/definitions'
 import Modal from '../components/Modal'
 import Definition from '../components/Definition'
 import { useModal } from '../hooks/useModal'
+import dashboardImage from '../Img/EquipierVeilleDashboard.webp'
 
 export default function Veilletech() {
   const hardwareModal = useModal()
@@ -45,33 +46,26 @@ export default function Veilletech() {
 
       <section className="py-5 px-4 border-bottom">
         <div className="container">
-          <h2 className="display-6 fw-bold mb-5">Mise en place de la Veille</h2>
-          
-          <div className="row g-4">
-            <div className="col-lg-6">
-              <div className="card border-0 h-100 shadow-sm">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-magnifying-glass text-primary icon-sm"></i>
-                    <h5 className="card-title mb-0 ms-3">Comment va se faire ma recherche</h5>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-6">
-              <div className="card border-0 h-100 shadow-sm">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <i className="fa-solid fa-key text-primary icon-sm"></i>
-                    <h5 className="card-title mb-0 ms-3">Les outils et mots-clés de ma recherche</h5>
-                  </div>
-                  <p className="text-muted mb-3">Je vais utiliser <Definition terme="Excel" /> pour faire un suivi des articles</p>
-                  
-                  <a href="https://1drv.ms/x/c/4425321540cb89f5/IQBU3JA4ekesSo4Q0nNqQk2sAaWwrU3GAooqplUiNcTxO60?e=2KkKAL" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary">
-                    <i className="fa-solid fa-file-excel me-2"></i>Accéder au suivi Excel
-                  </a>
-                </div>
+          <h2 className="display-6 fw-bold mb-4">Mon Equipier De Veille</h2>
+
+          <div className="card border-0 shadow-sm mb-3 overflow-hidden mx-auto" style={{ maxWidth: '800px' }}>
+            <img src={dashboardImage} alt="Aperçu du dashboard de Mon Equipier De Veille" className="img-fluid d-block w-100" />
+          </div>
+
+          <div className="d-flex flex-wrap align-items-center justify-content-center gap-3 mb-5">
+            <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <i className="fa-solid fa-arrow-up-right-from-square me-2"></i>Accéder à l'app
+            </a>
+            <span className="badge bg-warning-subtle text-warning-emphasis fw-normal p-2">
+              <i className="fa-solid fa-triangle-exclamation me-2"></i>Attention, l'app n'est pas encore déployée : elle n'est accessible qu'en local
+            </span>
+          </div>
+
+          <div className="card border-0 shadow-sm">
+            <div className="card-body">
+              <div className="d-flex align-items-center mb-3">
+                <i className="fa-solid fa-satellite-dish text-primary icon-sm"></i>
+                <h5 className="card-title mb-0 ms-3">Les sources connectées</h5>
               </div>
             </div>
           </div>
